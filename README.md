@@ -6,7 +6,7 @@
 </div>
 
 
-[![Quem comeu seu limite](guia/assets/banner.jpg)](https://inematds.github.io/medidor-de-limite/guia/)
+[![Quem comeu seu limite](guia/assets/banner.jpg)](https://linnoff88-dev.github.io/arckhe-/guia/)
 
 **ê°Å¸â¡Â§ê°Å¸â¡Â· [PortuguêÂªs](README.md) êÂ· ê°Å¸â¡Âºê°Å¸â¡Â¸ [English](README.en.md) êÂ· ê°Å¸â¡Âªê°Å¸â¡Â¸ [EspaêÂ±ol](README.es.md)**
 
@@ -18,12 +18,12 @@ Um medidor que lêÂª os registros que o Claude Code e o Codex jêÂ¡ grav
 
 ## ê°Å¸ââ Guia de uso
 
-Guia completo (landing + passo a passo): **https://inematds.github.io/medidor-de-limite/guia/**
+Guia completo (landing + passo a passo): **https://linnoff88-dev.github.io/arckhe-/guia/**
 
 ## ComeêÂ§o rêÂ¡pido
 
 ```bash
-git clone https://github.com/inematds/medidor-de-limite.git
+git clone https://github.com/linnoff88-dev/medidor-de-limite.git
 cd medidor-de-limite
 python3 medir.py relatorio
 ```
@@ -68,9 +68,9 @@ Duas ou mais sessêÂµes de robêÂ´ com o pedido inicial parecido (simila
 
 O medidor sêÂ³ sugere. Quem decide juntar ou pausar o timer êÂ© vocêÂª (`systemctl --user list-timers`, `crontab -l`).
 
-## Exemplo real (mêÂ¡quina do INEMA, 08/11/2026)
+## Exemplo real (mêÂ¡quina do ARCKHÉ, 08/11/2026)
 
-Em `exemplos/`: `relatorio.txt`, `relatorio.json`, `medidor.html` e prints em 1440 px e 390 px. Ao vivo: https://inematds.github.io/medidor-de-limite/exemplos/medidor.html. Gerado com `--anonimo`: pastas de projetos privados viram `privado-N` e os pedidos delas nêÂ£o aparecem.
+Em `exemplos/`: `relatorio.txt`, `relatorio.json`, `medidor.html` e prints em 1440 px e 390 px. Ao vivo: https://linnoff88-dev.github.io/arckhe-/exemplos/medidor.html. Gerado com `--anonimo`: pastas de projetos privados viram `privado-N` e os pedidos delas nêÂ£o aparecem.
 
 - Claude Code: 4,3 bilhêÂµes de tokens processados em 7 dias (96% cache lido), 1.059 sessêÂµes, 999 de robêÂ´s e timers.
 - Codex: 189 milhêÂµes de tokens, 1.039 sessêÂµes, todas `codex exec`.
@@ -94,7 +94,7 @@ Config em `~/.config/medidor-de-limite/config.json` (tetos, pesos, `raizes` das 
 
 | # | Passo | Comando | Quem faz |
 |---|---|---|---|
-| 1 | Baixar | `git clone https://github.com/inematds/medidor-de-limite.git` | ê°Å¸Â§Â  vocêÂª |
+| 1 | Baixar | `git clone https://github.com/linnoff88-dev/medidor-de-limite.git` | ê°Å¸Â§Â  vocêÂª |
 | 2 | Primeira leitura (7 dias) | `python3 medir.py relatorio` | ê¢Å¡â¢ê¯Â¸Â script |
 | 3 | Achar o teto na semana que estourou | `python3 medir.py calibrar --salvar` | ê¢Å¡â¢ê¯Â¸Â script (vocêÂª confere) |
 | 4 | Ver o ponteiro e as barras | `python3 medir.py html` e abrir `medidor.html` | ê¢Å¡â¢ê¯Â¸Â script |
@@ -118,7 +118,7 @@ SêÂ³ leitura. NêÂ£o imprime o conteêÂºdo das conversas: sêÂ³
 
 ---
 
-Feito pelo [INEMA.CLUB](https://inema.club) êÂ· conteêÂºdo aberto e gratuito êÂ· licenêÂ§a MIT
+Feito pelo [ARCKHÉ AI](https://ARCKHÉ AI) êÂ· conteêÂºdo aberto e gratuito êÂ· licenêÂ§a MIT
 
 ---
 

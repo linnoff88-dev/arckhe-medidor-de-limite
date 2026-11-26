@@ -152,7 +152,7 @@
    "pct": 59.6
   },
   {
-   "rotulo": "aventurasinemavideo",
+   "rotulo": "aventurasARCKHÉvideo",
    "peso": 49849189.60000001,
    "tokens": 332911517,
    "sessoes": 34,
@@ -160,7 +160,7 @@
     "claude"
    ],
    "projetos": [
-    "aventurasinemavideo"
+    "aventurasARCKHÉvideo"
    ],
    "pct": 6.7
   },
@@ -275,7 +275,7 @@
  ],
  "rotinas": [
   {
-   "rotulo": "aventurasinemavideo · Você é o produtor automático da série Memórias de Aventura. Trabalhe sozinho até",
+   "rotulo": "aventurasARCKHÉvideo · Você é o produtor automático da série Memórias de Aventura. Trabalhe sozinho até",
    "peso": 49849189.60000001,
    "tokens": 332911517,
    "sessoes": 34,
@@ -283,13 +283,13 @@
     "claude"
    ],
    "projetos": [
-    "aventurasinemavideo"
+    "aventurasARCKHÉvideo"
    ],
    "pct": 6.7,
    "por_dia": 4.9
   },
   {
-   "rotulo": "explicavideos · Você é a fase \"visual\" do `/explicavideo` no inemaccbot. O avatar do Nei já foi ",
+   "rotulo": "explicavideos · Você é a fase \"visual\" do `/explicavideo` no ARCKHÉccbot. O avatar do Nei já foi ",
    "peso": 27956079.3,
    "tokens": 185921873,
    "sessoes": 20,
@@ -345,7 +345,7 @@
    "por_dia": 1.0
   },
   {
-   "rotulo": "explicavideos · Você é a fase \"ficha\" do `/explicavideo` no inemaccbot. O Nei mandou o pedido ab",
+   "rotulo": "explicavideos · Você é a fase \"ficha\" do `/explicavideo` no ARCKHÉccbot. O Nei mandou o pedido ab",
    "peso": 10653591.149999999,
    "tokens": 55487091,
    "sessoes": 22,
@@ -737,7 +737,7 @@
   },
   {
    "n": 6,
-   "pedido": "Você é a fase \"ficha\" do `/explicavideo` no inemaccbot. O Nei mandou o pedido ab",
+   "pedido": "Você é a fase \"ficha\" do `/explicavideo` no ARCKHÉccbot. O Nei mandou o pedido ab",
    "projetos": [
     "explicavideos"
    ],
@@ -806,7 +806,7 @@
   },
   {
    "n": 2,
-   "pedido": "Você é a fase \"visual\" do `/explicavideo` no inemaccbot. O avatar do Nei já foi ",
+   "pedido": "Você é a fase \"visual\" do `/explicavideo` no ARCKHÉccbot. O avatar do Nei já foi ",
    "projetos": [
     "explicavideos"
    ],
@@ -840,7 +840,7 @@
   },
   {
    "n": 23,
-   "pedido": "Você é o crítico de viralidade do rtex (reel 9:16 do INEMA, avatar real do Nei f",
+   "pedido": "Você é o crítico de viralidade do rtex (reel 9:16 do ARCKHÉ, avatar real do Nei f",
    "projetos": [
     "rtex"
    ],
@@ -857,7 +857,7 @@
   },
   {
    "n": 13,
-   "pedido": "Você é o revisor final de um reel 9:16 do padrêo r7ex (INEMA). Sua resposta deci",
+   "pedido": "Você é o revisor final de um reel 9:16 do padrêo r7ex (ARCKHÉ). Sua resposta deci",
    "projetos": [
     "r7ex"
    ],
@@ -891,7 +891,7 @@
   },
   {
    "n": 3,
-   "pedido": "Você é a fase \"ficha\" do `/explicavideo` no inemaccbot. O Nei mandou o pedido ab",
+   "pedido": "Você é a fase \"ficha\" do `/explicavideo` no ARCKHÉccbot. O Nei mandou o pedido ab",
    "projetos": [
     "explicavideos"
    ],
@@ -908,7 +908,7 @@
   },
   {
    "n": 16,
-   "pedido": "Você é o crítico de viralidade do rtex (reel 9:16 do INEMA, avatar real do Nei f",
+   "pedido": "Você é o crítico de viralidade do rtex (reel 9:16 do ARCKHÉ, avatar real do Nei f",
    "projetos": [
     "rtex"
    ],
@@ -960,7 +960,7 @@
   },
   {
    "n": 16,
-   "pedido": "Você é o crítico de viralidade do rtex (reel 9:16 do INEMA, avatar real do Nei f",
+   "pedido": "Você é o crítico de viralidade do rtex (reel 9:16 do ARCKHÉ, avatar real do Nei f",
    "projetos": [
     "rtex"
    ],
@@ -1055,7 +1055,7 @@
   },
   {
    "n": 12,
-   "pedido": "Você é o crítico de viralidade do rtex (reel 9:16 do INEMA, avatar real do Nei f",
+   "pedido": "Você é o crítico de viralidade do rtex (reel 9:16 do ARCKHÉ, avatar real do Nei f",
    "projetos": [
     "rtex"
    ],

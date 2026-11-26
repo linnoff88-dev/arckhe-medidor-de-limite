@@ -13,7 +13,7 @@ PONTEIRO codex: sem teto definido — rode `python3 medir.py calibrar` (projeç�
 
 TOP 10 PROJETOS (pasta)                       % do peso   sessões
   privado-4                                      59.6%     109
-  aventurasinemavideo                             6.7%      34
+  aventurasARCKHÉvideo                             6.7%      34
   explicavideos                                   5.8%      49
   eventosextremospub                              4.1%      94
   privado-13                                      3.4%     136
@@ -24,12 +24,12 @@ TOP 10 PROJETOS (pasta)                       % do peso   sessões
   (temporária)                                    1.0%     126
 
 TOP 10 ROTINAS (claude -p / codex exec, agrupadas pelo 1º pedido)
-    6.7%    34× (4.9/dia)  claude  aventurasinemavideo · Você é o produtor automático da série Memórias de Aventura. Trabalhe
-    3.8%    20× (2.9/dia)  claude  explicavideos · Você é a fase "visual" do `/explicavideo` no inemaccbot. O avatar do Nei j
+    6.7%    34× (4.9/dia)  claude  aventurasARCKHÉvideo · Você é o produtor automático da série Memórias de Aventura. Trabalhe
+    3.8%    20× (2.9/dia)  claude  explicavideos · Você é a fase "visual" do `/explicavideo` no ARCKHÉccbot. O avatar do Nei j
     3.4%   136× (19.4/dia)  claude  privado-13 · rotina a42c
     2.0%    80× (11.4/dia)  claude  privado-3 · rotina 65de
     1.6%     7× (1.0/dia)  claude  privado-2 · rotina 3f11
-    1.4%    22× (3.1/dia)  claude  explicavideos · Você é a fase "ficha" do `/explicavideo` no inemaccbot. O Nei mandou o ped
+    1.4%    22× (3.1/dia)  claude  explicavideos · Você é a fase "ficha" do `/explicavideo` no ARCKHÉccbot. O Nei mandou o ped
     1.3%    80× (11.4/dia)  claude  privado-3 · rotina 0a8c
     1.3%     2× (0.3/dia)  claude  privado-4 · rotina 28f5
     1.2%     9× (1.3/dia)  claude  privado-4 · rotina 62c4
