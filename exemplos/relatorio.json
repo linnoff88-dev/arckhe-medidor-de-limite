@@ -401,7 +401,7 @@
    "por_dia": 1.3
   },
   {
-   "rotulo": "eventosextremospub · Você está rodando sozinho (sem ninguém para responder) a edição diária \"Clima 24",
+   "rotulo": "eventosextremospub · Você está rodando sozinho (sem ninguém para responder) a ediçêo diária \"Clima 24",
    "peso": 7578725.750000001,
    "tokens": 51167467,
    "sessoes": 9,
@@ -417,7 +417,7 @@
  ],
  "sessoes": [
   {
-   "rotulo": "privado-4 · sessão",
+   "rotulo": "privado-4 · sessêo",
    "peso": 55960626.1,
    "tokens": 380440429,
    "sessoes": 1,
@@ -430,7 +430,7 @@
    "pct": 7.6
   },
   {
-   "rotulo": "privado-4 · sessão",
+   "rotulo": "privado-4 · sessêo",
    "peso": 25654131.150000002,
    "tokens": 197306536,
    "sessoes": 1,
@@ -443,7 +443,7 @@
    "pct": 3.5
   },
   {
-   "rotulo": "privado-4 · sessão",
+   "rotulo": "privado-4 · sessêo",
    "peso": 21878106.6,
    "tokens": 184392400,
    "sessoes": 1,
@@ -456,7 +456,7 @@
    "pct": 3.0
   },
   {
-   "rotulo": "privado-4 · sessão",
+   "rotulo": "privado-4 · sessêo",
    "peso": 21847767.55,
    "tokens": 141899182,
    "sessoes": 1,
@@ -469,7 +469,7 @@
    "pct": 3.0
   },
   {
-   "rotulo": "privado-4 · sessão",
+   "rotulo": "privado-4 · sessêo",
    "peso": 20765723.0,
    "tokens": 136073464,
    "sessoes": 1,
@@ -482,7 +482,7 @@
    "pct": 2.8
   },
   {
-   "rotulo": "privado-4 · sessão",
+   "rotulo": "privado-4 · sessêo",
    "peso": 16451987.25,
    "tokens": 118753573,
    "sessoes": 1,
@@ -495,7 +495,7 @@
    "pct": 2.2
   },
   {
-   "rotulo": "privado-4 · sessão",
+   "rotulo": "privado-4 · sessêo",
    "peso": 15872269.55,
    "tokens": 110472350,
    "sessoes": 1,
@@ -521,7 +521,7 @@
    "pct": 1.6
   },
   {
-   "rotulo": "privado-4 · sessão",
+   "rotulo": "privado-4 · sessêo",
    "peso": 10800913.95,
    "tokens": 72271805,
    "sessoes": 1,
@@ -771,7 +771,7 @@
   },
   {
    "n": 3,
-   "pedido": "Você é uma sessão NOVA do Claude Code, aberta sozinha pelo vigia `continua` porq",
+   "pedido": "Você é uma sessêo NOVA do Claude Code, aberta sozinha pelo vigia `continua` porq",
    "projetos": [
     "explicavideos",
     "privado-2"
@@ -857,7 +857,7 @@
   },
   {
    "n": 13,
-   "pedido": "Você é o revisor final de um reel 9:16 do padrão r7ex (INEMA). Sua resposta deci",
+   "pedido": "Você é o revisor final de um reel 9:16 do padrêo r7ex (INEMA). Sua resposta deci",
    "projetos": [
     "r7ex"
    ],
@@ -874,7 +874,7 @@
   },
   {
    "n": 2,
-   "pedido": "Você está rodando sozinho (sem ninguém para responder) a edição \"Previsão do Dia",
+   "pedido": "Você está rodando sozinho (sem ninguém para responder) a ediçêo \"Previsêo do Dia",
    "projetos": [
     "eventosextremospub"
    ],

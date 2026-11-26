@@ -1,5 +1,5 @@
 medidor-de-limite 1.0.0 · últimos 7 dia(s) · medido em 2026-11-08 08:15 -0300
-2382 arquivos de sessão lidos (8,1 GB)
+2382 arquivos de sessêo lidos (8,1 GB)
 
 CLAUDE  4,3 bi tokens processados · peso 690,4 mi · 1059 sessões (999 robôs/timers)
         novos 46,8 mil · cache lido 4,1 bi · cache escrito 151,3 mi · saída 17,7 mi
@@ -9,7 +9,7 @@ CODEX   189,0 mi tokens processados · peso 49,0 mi · 1039 sessões (1039 robô
 PONTEIRO claude: [AMARELO] semana desde 2026-11-02 21:00: 81.9% do teto (teto 781,9 mi)
         últimos 7 dia(s) em ritmo semanal (média × 7): 88.3% · no ritmo dos 6 dia(s) de calendário com uso: 103.0%
         ! no ritmo atual, a semana passa do teto
-PONTEIRO codex: sem teto definido — rode `python3 medir.py calibrar` (projeção da semana: peso 49,0 mi)
+PONTEIRO codex: sem teto definido — rode `python3 medir.py calibrar` (projeçêo da semana: peso 49,0 mi)
 
 TOP 10 PROJETOS (pasta)                       % do peso   sessões
   privado-4                                      59.6%     109
@@ -33,10 +33,10 @@ TOP 10 ROTINAS (claude -p / codex exec, agrupadas pelo 1º pedido)
     1.3%    80× (11.4/dia)  claude  privado-3 · rotina 0a8c
     1.3%     2× (0.3/dia)  claude  privado-4 · rotina 28f5
     1.2%     9× (1.3/dia)  claude  privado-4 · rotina 62c4
-    1.0%     9× (1.3/dia)  claude  eventosextremospub · Você está rodando sozinho (sem ninguém para responder) a edição diári
+    1.0%     9× (1.3/dia)  claude  eventosextremospub · Você está rodando sozinho (sem ninguém para responder) a ediçêo diári
 
 REPETIDOS: 91 grupos, 699 execuções com pedido parecido no mesmo dia a menos de 60 min.
-  Esses grupos somam 13.4% do peso. Juntando cada grupo numa execução só: economia de pelo menos 8.6% (120,8 mi tokens); até 10.6% se eram o mesmo trabalho.
+  Esses grupos somam 13.4% do peso. Juntando cada grupo numa execuçêo só: economia de pelo menos 8.6% (120,8 mi tokens); até 10.6% se eram o mesmo trabalho.
   46× (igual) 2026-11-08 00:10–00:22 claude [privado-13] (pedido de projeto privado)
   41× (igual) 2026-11-05 00:10–00:22 claude [privado-13] (pedido de projeto privado)
   33× (igual) 2026-11-06 00:10–00:20 claude [privado-13] (pedido de projeto privado)
@@ -47,4 +47,4 @@ REPETIDOS: 91 grupos, 699 execuções com pedido parecido no mesmo dia a menos d
   20× (igual) 2026-11-07 00:34–00:47 claude [privado-3] (pedido de projeto privado)
   20× (igual) 2026-11-06 00:34–00:47 claude [privado-3] (pedido de projeto privado)
   20× (igual) 2026-11-05 00:34–00:47 claude [privado-3] (pedido de projeto privado)
-  Sugestão: ache o timer que dispara isto (`systemctl --user list-timers`, `crontab -l`) e junte ou pause você mesmo. O medidor não mexe em nada.
+  Sugestêo: ache o timer que dispara isto (`systemctl --user list-timers`, `crontab -l`) e junte ou pause você mesmo. O medidor nêo mexe em nada.

@@ -53,14 +53,14 @@ class TestSoma(unittest.TestCase):
             pasta = os.path.join(tmp, "claude", "-p-proj")
             claude_sessao(pasta, "s1", "/p/proj", "faça X", 5,
                           [("m1", 10, 1000, 200, 50), ("m2", 5, 2000, 0, 30)])
-            # mensagem sintética de limite: não soma, mas vira evento de limite
+            # mensagem sintética de limite: nêo soma, mas vira evento de limite
             with open(os.path.join(pasta, "s1.jsonl"), "a") as f:
                 f.write(json.dumps({"type": "assistant", "sessionId": "s1", "timestamp": ts(4),
                                     "error": "rate_limit", "isApiErrorMessage": True,
                                     "message": {"id": "x", "model": "<synthetic>", "usage": {"input_tokens": 0},
                                                 "content": [{"type": "text", "text":
                                                              "You've hit your weekly limit · resets 9pm (America/Sao_Paulo)"}]}}) + "\n")
-            # linha fora da janela (10 dias atrás): não entra
+            # linha fora da janela (10 dias atrás): nêo entra
             claude_sessao(pasta, "velha", "/p/proj", "faça X", 240, [("m9", 999, 0, 0, 0)], nome="velha")
             cfg = cfg_teste(tmp)
             col = coletar(tmp, cfg)
@@ -112,13 +112,13 @@ class TestRotinas(unittest.TestCase):
                           [("hm", 1, 100, 10, 5)], headless=False)
             cfg = cfg_teste(tmp)
             r = medir.analisar(coletar(tmp, cfg), cfg, 7)
-            self.assertEqual(len(r["rotinas"]), 1)  # avulsas (1 execução) e sessão interativa não são rotina
+            self.assertEqual(len(r["rotinas"]), 1)  # avulsas (1 execuçêo) e sessêo interativa nêo sêo rotina
             self.assertEqual(r["rotinas"][0]["sessoes"], 3)
             self.assertIn("Resuma as notícias", r["rotinas"][0]["rotulo"])
             self.assertNotIn("system-reminder", r["rotinas"][0]["rotulo"])
 
     def test_normalizar_e_mascarar(self):
-        self.assertEqual(medir.chave_rotina("Edição de 07/11/2026"), medir.chave_rotina("Edição de 08/11/2026"))
+        self.assertEqual(medir.chave_rotina("Ediçêo de 07/11/2026"), medir.chave_rotina("Ediçêo de 08/11/2026"))
         m = medir.mascarar("mande para fulano@x.com o arquivo /home/ana/segredo.txt " + "a" * 200)
         self.assertNotIn("fulano", m)
         self.assertNotIn("/home/ana", m)
@@ -133,7 +133,7 @@ class TestRepetidos(unittest.TestCase):
             for i, h in enumerate((5.0, 4.9, 4.7)):
                 claude_sessao(pasta, f"d{i}", "/p/x", "Gere o relatório diário de vendas", h,
                               [(f"d{i}m", 0, 1000 * (i + 1), 0, 0)])
-            # timer diário: mesmo pedido, 1 por dia -> NÃO é repetido
+            # timer diário: mesmo pedido, 1 por dia -> NêO é repetido
             for i, h in enumerate((30, 54, 78)):
                 claude_sessao(pasta, f"t{i}", "/p/x", "Faça o backup das fotos", h, [(f"t{i}m", 0, 500, 0, 0)])
             cfg = cfg_teste(tmp)
@@ -142,7 +142,7 @@ class TestRepetidos(unittest.TestCase):
             g = r["repetidos"][0]
             self.assertEqual(g["n"], 3)
             self.assertTrue(g["identicos"])
-            # piso = (n-1) x menor execução; teto = total - maior
+            # piso = (n-1) x menor execuçêo; teto = total - maior
             self.assertEqual(g["economia_tokens"], 2 * 1000)
             self.assertAlmostEqual(g["economia_teto"], (1000 + 2000 + 3000 - 3000) * 0.1)
 
@@ -151,7 +151,7 @@ class TestTeto(unittest.TestCase):
     def test_projecao_semanal_e_cor_do_ponteiro(self):
         with tempfile.TemporaryDirectory() as tmp:
             pasta = os.path.join(tmp, "claude", "-p-a")
-            # 7 dias com 1000 tokens de saída por dia -> peso 5000/dia -> projeção 35000
+            # 7 dias com 1000 tokens de saída por dia -> peso 5000/dia -> projeçêo 35000
             for d in range(7):
                 claude_sessao(pasta, f"s{d}", "/p/a", f"tarefa {d}", 24 * d + 1, [(f"m{d}", 0, 0, 0, 1000)])
             cfg = cfg_teste(tmp)
@@ -169,11 +169,11 @@ class TestTeto(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             pasta = os.path.join(tmp, "claude", "-p-a")
             hit = AGORA - timedelta(hours=2)
-            # reset às 21h de São Paulo (00:00 UTC do dia seguinte): semana começa 7 dias antes desse reset
+            # reset às 21h de Sêo Paulo (00:00 UTC do dia seguinte): semana começa 7 dias antes desse reset
             reset = medir.interpretar_reset("9pm (America/Sao_Paulo)", hit)
             self.assertEqual(reset.astimezone(timezone.utc), datetime(2026, 11, 9, 0, 0, tzinfo=timezone.utc))
             dentro = (hit - (reset - timedelta(days=7))).total_seconds() / 3600 + 2 - 1   # 1 h depois do início
-            fora = dentro + 5                                                        # antes do início: não conta
+            fora = dentro + 5                                                        # antes do início: nêo conta
             claude_sessao(pasta, "a", "/p/a", "x", dentro, [("ma", 0, 0, 0, 100)])
             claude_sessao(pasta, "b", "/p/a", "y", fora, [("mb", 0, 0, 0, 999)])
             with open(os.path.join(pasta, "a.jsonl"), "a") as f:

@@ -113,7 +113,7 @@
 </main>
 
 <footer><div class="wrap">
-  Só leitura: o medidor não pausa, não apaga e não envia nada. Gerado pelo <code>medir.py html</code>.
+  Só leitura: o medidor nêo pausa, nêo apaga e nêo envia nada. Gerado pelo <code>medir.py html</code>.
   · <a href="https://inema.club">INEMA.CLUB</a>
 </div></footer>
 
@@ -122,10 +122,10 @@ const D = /*__DADOS__*/null;
 const fmt = n => { n = +n || 0; for (const [l,s] of [[1e9,' bi'],[1e6,' mi'],[1e3,' mil']]) if (Math.abs(n) >= l) return (n/l).toFixed(1).replace('.',',')+s; return Math.round(n)+''; };
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const NOME = {claude:'Claude Code', codex:'Codex'};
-const ROT = {verde:'VERDE · folga', amarelo:'AMARELO · atenção', vermelho:'VERMELHO · vai estourar', cinza:'SEM LEITURA'};
+const ROT = {verde:'VERDE · folga', amarelo:'AMARELO · atençêo', vermelho:'VERMELHO · vai estourar', cinza:'SEM LEITURA'};
 
 document.getElementById('cab').textContent =
-  `Últimos ${D.dias} dias · medido em ${D.medido_em} · ${D.arquivos} arquivos de sessão (${String(D.gb_lidos).replace('.',',')} GB)` + (D.anonimo ? ' · nomes privados ocultos' : '');
+  `Últimos ${D.dias} dias · medido em ${D.medido_em} · ${D.arquivos} arquivos de sessêo (${String(D.gb_lidos).replace('.',',')} GB)` + (D.anonimo ? ' · nomes privados ocultos' : '');
 
 function arco(a0, a1, r){ const p = a => [150 + r*Math.cos(Math.PI*(1-a)), 150 - r*Math.sin(Math.PI*(1-a))];
   const [x0,y0] = p(a0), [x1,y1] = p(a1); return `M${x0},${y0} A${r},${r} 0 0 1 ${x1},${y1}`; }
@@ -135,7 +135,7 @@ for (const [ferr, m] of Object.entries(D.medidores)) {
   const f = D.ferramentas[ferr];
   const pct = m.pct_semana ?? m.pct_projecao;
   const vis = (pct == null || m.aviso) ? 0 : Math.min(pct, 120) / 120;
-  const base = m.pct_semana != null ? `usado desde ${m.semana_desde}` : (m.teto ? 'projeção da semana' : 'sem teto: rode calibrar');
+  const base = m.pct_semana != null ? `usado desde ${m.semana_desde}` : (m.teto ? 'projeçêo da semana' : 'sem teto: rode calibrar');
   med.insertAdjacentHTML('beforeend', `<div class="card">
     <h3>${NOME[ferr]||ferr}</h3>
     <svg class="gauge" viewBox="0 -8 300 183" role="img" aria-label="${esc(NOME[ferr])}: ${pct ?? 'sem teto'}% do teto">
@@ -165,8 +165,8 @@ for (const [ferr, m] of Object.entries(D.medidores)) {
     </dl></div>`);
 }
 const av = [];
-for (const l of D.limites) av.push(`${NOME[l.ferramenta]||l.ferramenta} bateu o limite <b>${l.tipo === 'weekly' ? 'semanal' : l.tipo === 'session' ? 'de sessão (5 h)' : ''}</b> em ${l.horas_distintas} horas diferentes (último: ${esc(l.ultimo)}).`);
-av.push('O plano não publica o limite em tokens. O teto é o que você gastou na semana em que o limite cortou (<code>medir.py calibrar</code>). Uso no site, no app ou em outra máquina não aparece aqui.');
+for (const l of D.limites) av.push(`${NOME[l.ferramenta]||l.ferramenta} bateu o limite <b>${l.tipo === 'weekly' ? 'semanal' : l.tipo === 'session' ? 'de sessêo (5 h)' : ''}</b> em ${l.horas_distintas} horas diferentes (último: ${esc(l.ultimo)}).`);
+av.push('O plano nêo publica o limite em tokens. O teto é o que você gastou na semana em que o limite cortou (<code>medir.py calibrar</code>). Uso no site, no app ou em outra máquina nêo aparece aqui.');
 const avEl = document.getElementById('avisos'); avEl.innerHTML = av.join('<br>'); if (D.limites.length) avEl.classList.add('alerta');
 
 function barras(id, itens, cx){
@@ -186,7 +186,7 @@ dias.innerHTML = D.por_dia.map(d => `<div class="dia" title="${d.dia}: Claude ${
 
 const rt = D.repetidos_total;
 document.getElementById('reptot').innerHTML = `<b>${rt.grupos} grupos</b> com ${rt.execucoes} execuções de pedido parecido no mesmo dia, a menos de ${rt.janela_min} min uma da outra (${String(rt.pct_peso).replace('.',',')}% do peso).
-  Juntando cada grupo numa execução só: economia de <b>pelo menos ${String(rt.pct).replace('.',',')}%</b> (${fmt(rt.economia_tokens)} tokens), até ${String(rt.pct_teto).replace('.',',')}% se eram o mesmo trabalho.
+  Juntando cada grupo numa execuçêo só: economia de <b>pelo menos ${String(rt.pct).replace('.',',')}%</b> (${fmt(rt.economia_tokens)} tokens), até ${String(rt.pct_teto).replace('.',',')}% se eram o mesmo trabalho.
   O medidor só sugere: ache o timer (<code>systemctl --user list-timers</code>) e decida você.`;
 document.getElementById('repetidos').innerHTML = D.repetidos.slice(0, 15).map(r => `<tr>
   <td class="n">${r.n}×${r.identicos ? ' <span class="mut">igual</span>' : ''}</td><td>${r.dia.slice(8)}/${r.dia.slice(5,7)} ${r.de}–${r.ate}</td>

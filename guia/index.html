@@ -140,7 +140,7 @@
 
 <section id="resumo" class="resumo"><div class="wrap">
   <span class="chip">Em resumo</span>
-  <p>O medidor-de-limite é um programa pequeno que lê os registros que o Claude Code e o Codex já gravam no seu computador e mostra para onde foi o limite da sua assinatura. Serve para quem usa muito esses assistentes, principalmente com robôs e tarefas agendadas, e bate o limite da semana sem saber quem gastou. Ele aponta os projetos que mais gastam e as tarefas repetidas que dava para juntar. Precisa só de Python 3: não usa internet nem chave, e não apaga nem pausa nada.</p>
+  <p>O medidor-de-limite é um programa pequeno que lê os registros que o Claude Code e o Codex já gravam no seu computador e mostra para onde foi o limite da sua assinatura. Serve para quem usa muito esses assistentes, principalmente com robôs e tarefas agendadas, e bate o limite da semana sem saber quem gastou. Ele aponta os projetos que mais gastam e as tarefas repetidas que dava para juntar. Precisa só de Python 3: nêo usa internet nem chave, e nêo apaga nem pausa nada.</p>
 </div></section>
 
 <section id="video"><div class="wrap">
@@ -153,12 +153,12 @@
 <section id="oque"><div class="wrap">
   <span class="chip">O que é</span>
   <h2>Um ponteiro para a sua assinatura</h2>
-  <p class="sub">O plano diz que você tem um limite por semana, mas não diz quanto é em tokens nem quem está gastando. O medidor tira isso dos seus próprios registros.</p>
+  <p class="sub">O plano diz que você tem um limite por semana, mas nêo diz quanto é em tokens nem quem está gastando. O medidor tira isso dos seus próprios registros.</p>
   <figure style="margin:0 0 26px;border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:0 30px 80px -30px #000"><img src="assets/banner-grade.jpg" alt="Banner com os seis recursos: ponteiro da semana, top projetos, rotinas, repetidos, teto calibrado e tudo local" loading="lazy" style="width:100%;display:block"></figure>
   <div class="grid g3">
-    <div class="card"><h3>⏱️ Ponteiro da semana</h3><p>Verde abaixo de 70% do teto, amarelo até 90%, vermelho acima. Sempre com o rótulo escrito, não só a cor.</p></div>
-    <div class="card"><h3>📊 Quem gasta</h3><p>Top 10 por pasta de projeto, por sessão e por rotina (as tarefas de robô agrupadas pelo primeiro pedido).</p></div>
-    <div class="card"><h3>🔁 Quem repete</h3><p>Robôs com o mesmo pedido rodando no mesmo dia, a menos de 1 hora um do outro: candidatos a virar uma execução só.</p></div>
+    <div class="card"><h3>⏱️ Ponteiro da semana</h3><p>Verde abaixo de 70% do teto, amarelo até 90%, vermelho acima. Sempre com o rótulo escrito, nêo só a cor.</p></div>
+    <div class="card"><h3>📊 Quem gasta</h3><p>Top 10 por pasta de projeto, por sessêo e por rotina (as tarefas de robô agrupadas pelo primeiro pedido).</p></div>
+    <div class="card"><h3>🔁 Quem repete</h3><p>Robôs com o mesmo pedido rodando no mesmo dia, a menos de 1 hora um do outro: candidatos a virar uma execuçêo só.</p></div>
   </div>
 </div></section>
 
@@ -168,14 +168,14 @@
   <p class="sub">Tudo acontece no seu computador. O conteúdo das conversas nunca aparece: só números e o começo do pedido, com até 80 caracteres e sem e-mail, link ou caminho de pasta.</p>
   <div class="flow">
     <span>Registros do Claude Code e do Codex</span><span class="arr">→</span>
-    <span>Soma por dia, projeto, sessão e rotina</span><span class="arr">→</span>
+    <span>Soma por dia, projeto, sessêo e rotina</span><span class="arr">→</span>
     <span>Peso por tipo de token</span><span class="arr">→</span>
     <span>Teto da semana que estourou</span><span class="arr">→</span>
     <span>Ponteiro + top 10 + repetidos</span>
   </div>
   <div class="grid g2" style="margin-top:26px">
-    <div class="card"><h3>Tokens processados e peso</h3><p>Quase tudo o que passa pelo modelo é cache lido, que custa pouco. Por isso o ponteiro usa o <b>peso</b>: cada tipo de token conta na proporção do preço público (Claude: novo 1, cache escrito 1,25, cache lido 0,1, saída 5). O relatório mostra os dois números.</p></div>
-    <div class="card"><h3>O teto é calibrado por você</h3><p>O plano não publica o limite em tokens. Quando o limite corta, o Claude Code grava "You've hit your weekly limit" no registro. O comando <code>calibrar</code> acha essa mensagem e soma o que você gastou naquela semana: esse é o seu teto. Uso no site, no app ou em outra máquina não está aqui.</p></div>
+    <div class="card"><h3>Tokens processados e peso</h3><p>Quase tudo o que passa pelo modelo é cache lido, que custa pouco. Por isso o ponteiro usa o <b>peso</b>: cada tipo de token conta na proporçêo do preço público (Claude: novo 1, cache escrito 1,25, cache lido 0,1, saída 5). O relatório mostra os dois números.</p></div>
+    <div class="card"><h3>O teto é calibrado por você</h3><p>O plano nêo publica o limite em tokens. Quando o limite corta, o Claude Code grava "You've hit your weekly limit" no registro. O comando <code>calibrar</code> acha essa mensagem e soma o que você gastou naquela semana: esse é o seu teto. Uso no site, no app ou em outra máquina nêo está aqui.</p></div>
   </div>
 </div></section>
 
@@ -189,25 +189,25 @@
     <div class="card"><h3>Mac</h3><p>O primeiro comando instala as ferramentas da Apple, que trazem git e Python 3.</p><pre><span class="k">xcode-select --install</span>
 <span class="k">python3 --version</span></pre></div>
     <div class="card"><h3>Windows (WSL)</h3><p>No PowerShell como administrador, instale o Ubuntu e reinicie. Depois, no Ubuntu:</p><pre><span class="k">wsl --install</span>
-<span class="k">sudo apt install -y git python3</span></pre><p style="margin-top:.7em">Se o Claude Code roda no Windows (fora do WSL), aponte para a pasta dele no passo 2 com <code>--claude-dir /mnt/c/Users/SEU_USUARIO/.claude/projects</code>; o Codex do Windows entra com <code>--codex-home /mnt/c/Users/SEU_USUARIO/.codex</code>. O que roda do lado Windows e você não apontar fica fora da conta.</p></div>
+<span class="k">sudo apt install -y git python3</span></pre><p style="margin-top:.7em">Se o Claude Code roda no Windows (fora do WSL), aponte para a pasta dele no passo 2 com <code>--claude-dir /mnt/c/Users/SEU_USUARIO/.claude/projects</code>; o Codex do Windows entra com <code>--codex-home /mnt/c/Users/SEU_USUARIO/.codex</code>. O que roda do lado Windows e você nêo apontar fica fora da conta.</p></div>
   </div>
 </div></section>
 
 <section id="guia"><div class="wrap">
   <span class="chip">Guia de uso · passo a passo</span>
   <h2>Do zero ao ponteiro em 5 minutos</h2>
-  <p class="sub">Os comandos são os mesmos no Linux, no Mac e no Ubuntu do WSL.</p>
+  <p class="sub">Os comandos sêo os mesmos no Linux, no Mac e no Ubuntu do WSL.</p>
 
   <div class="step"><div class="b">1</div><div>
     <h3>Baixe o medidor</h3>
-    <p>É uma pasta com um arquivo Python e a página do ponteiro. Não instala nada no sistema.</p>
+    <p>É uma pasta com um arquivo Python e a página do ponteiro. Nêo instala nada no sistema.</p>
 <pre><span class="k">git clone https://github.com/inematds/medidor-de-limite.git</span>
 <span class="k">cd medidor-de-limite</span></pre>
   </div></div>
 
   <div class="step"><div class="b">2</div><div>
     <h3>Primeira leitura: os últimos 7 dias</h3>
-    <p>Mostra os totais do Claude Code e do Codex, o top 10 de projetos, o top 10 de rotinas e os repetidos. Histórico de 8 GB leva menos de meio minuto, porque ele lê linha a linha e pula o que não é contagem.</p>
+    <p>Mostra os totais do Claude Code e do Codex, o top 10 de projetos, o top 10 de rotinas e os repetidos. Histórico de 8 GB leva menos de meio minuto, porque ele lê linha a linha e pula o que nêo é contagem.</p>
 <pre><span class="k">python3 medir.py relatorio</span></pre>
     <p>Para outra janela, use <code>--dias 14</code>. Se você tem duas contas do Codex, cada uma em uma pasta, ele acha <code>~/.codex</code>, <code>~/.codex-2</code> e a <code>$CODEX_HOME</code>; outra pasta entra com <code>--codex-home</code>.</p>
   </div></div>
@@ -217,7 +217,7 @@
     <p>Procura nos últimos 35 dias a mensagem de limite semanal e soma o que foi gasto naquela semana. Confira o número e grave.</p>
 <pre><span class="k">python3 medir.py calibrar</span>
 <span class="k">python3 medir.py calibrar --salvar</span></pre>
-    <p>Não achou nenhum corte? Diga quando foi, ou ponha um número à mão. O número é na unidade <b>peso</b>, a mesma que o <code>relatorio</code> mostra por ferramenta: parta do peso de uma semana em que você chegou perto do limite.</p>
+    <p>Nêo achou nenhum corte? Diga quando foi, ou ponha um número à mêo. O número é na unidade <b>peso</b>, a mesma que o <code>relatorio</code> mostra por ferramenta: parta do peso de uma semana em que você chegou perto do limite.</p>
 <pre><span class="k">python3 medir.py calibrar --estourou-em "2026-10-26 18:00" --salvar</span>
 <span class="k">python3 medir.py calibrar --ferramenta codex --teto 60000000 --salvar</span></pre>
   </div></div>
@@ -232,14 +232,14 @@
 
   <div class="step"><div class="b">5</div><div>
     <h3>Junte ou pause os repetidos, você mesmo</h3>
-    <p>O medidor só sugere. Ache o timer ou a tarefa agendada que dispara a rotina repetida e decida se junta numa execução só.</p>
+    <p>O medidor só sugere. Ache o timer ou a tarefa agendada que dispara a rotina repetida e decida se junta numa execuçêo só.</p>
 <pre><span class="k">systemctl --user list-timers</span>
 <span class="k">crontab -l</span></pre>
   </div></div>
 
   <div class="step"><div class="b">6</div><div>
     <h3>Compartilhar sem expor seus projetos</h3>
-    <p>Com <code>--anonimo</code>, as pastas que não estão numa lista de nomes públicos viram <code>privado-1</code>, <code>privado-2</code>… e os pedidos delas somem. A lista é um arquivo de texto com um nome por linha.</p>
+    <p>Com <code>--anonimo</code>, as pastas que nêo estêo numa lista de nomes públicos viram <code>privado-1</code>, <code>privado-2</code>… e os pedidos delas somem. A lista é um arquivo de texto com um nome por linha.</p>
 <pre><span class="k">python3 medir.py html --anonimo --publicos publicos.txt --saida medidor.html</span></pre>
   </div></div>
 </div></section>
@@ -247,7 +247,7 @@
 <section id="exemplos"><div class="wrap">
   <span class="chip">Exemplo real</span>
   <h2>A máquina do INEMA em 7 dias</h2>
-  <p class="sub">Medido em 08/11/2026, com <code>--anonimo</code>. Os arquivos completos estão na pasta <code>exemplos/</code> do repositório; a página está <a href="https://inematds.github.io/medidor-de-limite/exemplos/medidor.html" target="_blank" rel="noopener">ao vivo aqui</a>.</p>
+  <p class="sub">Medido em 08/11/2026, com <code>--anonimo</code>. Os arquivos completos estêo na pasta <code>exemplos/</code> do repositório; a página está <a href="https://inematds.github.io/medidor-de-limite/exemplos/medidor.html" target="_blank" rel="noopener">ao vivo aqui</a>.</p>
   <div class="grid g4" style="margin-bottom:22px">
     <div class="card"><h3 class="amb" style="font-size:1.6rem">4,3 bi</h3><p>tokens processados no Claude Code em 7 dias, 96% deles cache lido</p></div>
     <div class="card"><h3 class="amb" style="font-size:1.6rem">81,9%</h3><p>do teto semanal usado desde segunda 21h: ponteiro amarelo</p></div>
@@ -262,17 +262,17 @@
 
 <section id="roadmap"><div class="wrap">
   <span class="chip">Limites honestos</span>
-  <h2>O que o medidor não sabe</h2>
+  <h2>O que o medidor nêo sabe</h2>
   <p class="sub">Melhor saber antes de confiar no ponteiro.</p>
-  <div class="phase"><div class="tag">Teto</div><div class="d"><strong>É uma estimativa sua, não um número oficial</strong><span>Vem da semana em que o limite cortou. Se o seu jeito de usar muda muito, calibre de novo.</span></div></div>
-  <div class="phase"><div class="tag">Outros lugares</div><div class="d"><strong>Site, app e outras máquinas não aparecem</strong><span>Eles gastam do mesmo limite, mas os registros ficam em outro lugar.</span></div></div>
-  <div class="phase"><div class="tag">Codex</div><div class="d"><strong>O corte quase nunca fica gravado</strong><span>O teto do Codex costuma ser à mão (<code>--teto</code>).</span></div></div>
-  <div class="phase"><div class="tag">Repetidos</div><div class="d"><strong>Pedido parecido não é sempre trabalho duplicado</strong><span>Um lote de 40 resumos com o mesmo molde aparece como grupo. Por isso a economia mostrada é "pelo menos" o custo fixo de cada execução extra, e "até" o total se for o mesmo trabalho.</span></div></div>
+  <div class="phase"><div class="tag">Teto</div><div class="d"><strong>É uma estimativa sua, nêo um número oficial</strong><span>Vem da semana em que o limite cortou. Se o seu jeito de usar muda muito, calibre de novo.</span></div></div>
+  <div class="phase"><div class="tag">Outros lugares</div><div class="d"><strong>Site, app e outras máquinas nêo aparecem</strong><span>Eles gastam do mesmo limite, mas os registros ficam em outro lugar.</span></div></div>
+  <div class="phase"><div class="tag">Codex</div><div class="d"><strong>O corte quase nunca fica gravado</strong><span>O teto do Codex costuma ser à mêo (<code>--teto</code>).</span></div></div>
+  <div class="phase"><div class="tag">Repetidos</div><div class="d"><strong>Pedido parecido nêo é sempre trabalho duplicado</strong><span>Um lote de 40 resumos com o mesmo molde aparece como grupo. Por isso a economia mostrada é "pelo menos" o custo fixo de cada execuçêo extra, e "até" o total se for o mesmo trabalho.</span></div></div>
 </div></section>
 
 <footer>
   <div class="wrap">
-    <div class="pill">Python 3 (só biblioteca padrão)</div><div class="pill">Claude Code</div><div class="pill">Codex</div><div class="pill">Sem internet</div>
+    <div class="pill">Python 3 (só biblioteca padrêo)</div><div class="pill">Claude Code</div><div class="pill">Codex</div><div class="pill">Sem internet</div>
     <p style="margin-top:18px">medidor-de-limite · aberto e gratuito, licença MIT ·
       <a href="https://github.com/inematds/medidor-de-limite">inematds/medidor-de-limite</a> ·
       <a href="https://inema.club">INEMA.CLUB</a></p>

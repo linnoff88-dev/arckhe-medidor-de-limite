@@ -2,7 +2,7 @@
 """medidor-de-limite — para onde vai o limite da sua assinatura (Claude Code + Codex).
 
 Lê os registros locais das sessões (JSONL) e mostra quem gasta e quem repete.
-Só biblioteca padrão. Só leitura: nunca pausa, apaga ou envia nada.
+Só biblioteca padrêo. Só leitura: nunca pausa, apaga ou envia nada.
 
   python3 medir.py relatorio [--dias 7]       relatório no terminal
   python3 medir.py html [--saida medidor.html] página com ponteiro e barras
@@ -28,7 +28,7 @@ VERSAO = "1.0.0"
 AQUI = os.path.dirname(os.path.abspath(__file__))
 CONFIG_PADRAO = os.path.expanduser("~/.config/medidor-de-limite/config.json")
 
-# Pesos por tipo de token, na proporção do preço público de cada fornecedor.
+# Pesos por tipo de token, na proporçêo do preço público de cada fornecedor.
 # Servem para comparar sessões entre si; o teto é calibrado na MESMA unidade.
 PESOS_PADRAO = {
     "claude": {"novos": 1.0, "cache_esc": 1.25, "cache_le": 0.1, "saida": 5.0},
@@ -111,7 +111,7 @@ def mascarar(texto, limite=80):
 
 
 def normalizar(texto):
-    """Chave de comparação: minúsculas, números e datas viram #, sem caminhos/URLs."""
+    """Chave de comparaçêo: minúsculas, números e datas viram #, sem caminhos/URLs."""
     t = texto.lower()
     t = RE_URL.sub(" ", t)
     t = RE_CAMINHO.sub(" ", t)
@@ -156,7 +156,7 @@ def total(tokens):
 # --------------------------------------------------------------------------- leitura
 
 class Coletor:
-    """Guarda só contadores por sessão e dia — nunca o conteúdo das conversas."""
+    """Guarda só contadores por sessêo e dia — nunca o conteúdo das conversas."""
 
     def __init__(self, corte, raizes, pesos):
         self.corte = corte
@@ -216,7 +216,7 @@ def texto_de(conteudo):
 
 def ler_claude(arquivo, col):
     eh_sub = os.sep + "subagents" + os.sep in arquivo
-    achou = eh_sub  # subagente: o pedido que vale é o da sessão principal
+    achou = eh_sub  # subagente: o pedido que vale é o da sessêo principal
     with open(arquivo, "rb") as f:
         for linha in f:
             col.bytes += len(linha)
@@ -364,7 +364,7 @@ def coletar(dias, cfg, agora=None, pasta_claude=None, pastas_cdx=None, progresso
 
 def agrupar_repetidos(sessoes, janela_min=60, similar=0.85):
     """Rotinas headless com pedido parecido que começaram no mesmo dia, a menos de
-    `janela_min` minutos uma da outra. Timer diário (um por dia) NÃO entra."""
+    `janela_min` minutos uma da outra. Timer diário (um por dia) NêO entra."""
     cands = sorted((s for s in sessoes if s["headless"] and s["inicio"] and s["chave"]),
                    key=lambda s: s["inicio"])
     pai = list(range(len(cands)))
@@ -407,7 +407,7 @@ def agrupar_repetidos(sessoes, janela_min=60, similar=0.85):
             "ate": g[-1]["inicio"].astimezone().strftime("%H:%M"),
             "identicos": len({normalizar(s["pedido"])[:300] for s in g}) == 1,
             "peso": sum(pesos),
-            # piso: cada execução extra paga pelo menos o custo da menor (abrir sessão, instruções, ferramentas)
+            # piso: cada execuçêo extra paga pelo menos o custo da menor (abrir sessêo, instruções, ferramentas)
             "economia": (len(g) - 1) * min(pesos),
             # teto: se fossem o mesmo trabalho, bastaria a maior
             "economia_teto": sum(pesos) - max(pesos),
@@ -458,7 +458,7 @@ def analisar(col, cfg, dias, anonimo=False, janela_min=60, similar=0.85):
         if not anonimo or p.lower() in publicos:
             return p
         if p.startswith("("):
-            return p + " "  # pasta genérica: nome aparece, pedido não
+            return p + " "  # pasta genérica: nome aparece, pedido nêo
         if p not in apelidos:
             apelidos[p] = f"privado-{len(apelidos) + 1}"
         return apelidos[p]
@@ -529,7 +529,7 @@ def analisar(col, cfg, dias, anonimo=False, janela_min=60, similar=0.85):
             if all(p.startswith("privado-") or p.endswith(" ") for p in r["projetos"]):
                 r["pedido"] = "(pedido de projeto privado)"
 
-    # projeção e teto por ferramenta
+    # projeçêo e teto por ferramenta
     medidores = {}
     for ferr, f in por_ferr.items():
         media = f["peso"] / max(1, dias)
@@ -607,7 +607,7 @@ def rotulo_pedido(s, nome, anonimo):
     p = nome(s["projeto"])
     if anonimo and (p.startswith("privado-") or p.endswith(" ")):
         h = hashlib.sha1(s["chave"].encode()).hexdigest()[:4]
-        return f"{p} · rotina {h}" if s["headless"] else f"{p} · sessão"
+        return f"{p} · rotina {h}" if s["headless"] else f"{p} · sessêo"
     return f"{p} · {s['pedido_curto']}"
 
 
@@ -691,7 +691,7 @@ def fmt(n):
 def relatorio_texto(r):
     L = []
     L.append(f"medidor-de-limite {r['versao']} · últimos {r['dias']} dia(s) · medido em {r['medido_em']}")
-    L.append(f"{r['arquivos']} arquivos de sessão lidos ({str(r['gb_lidos']).replace('.', ',')} GB)")
+    L.append(f"{r['arquivos']} arquivos de sessêo lidos ({str(r['gb_lidos']).replace('.', ',')} GB)")
     L.append("")
     for ferr, f in sorted(r["ferramentas"].items()):
         t = f["tokens"]
@@ -703,7 +703,7 @@ def relatorio_texto(r):
     for ferr, m in sorted(r["medidores"].items()):
         if m["teto"]:
             base = (f"semana desde {m['semana_desde']}: {m['pct_semana']}% do teto"
-                    if m.get("pct_semana") is not None else f"projeção da semana: {m['pct_projecao']}% do teto")
+                    if m.get("pct_semana") is not None else f"projeçêo da semana: {m['pct_projecao']}% do teto")
             L.append(f"PONTEIRO {ferr}: [{m['cor'].upper()}] {base} (teto {fmt(m['teto'])})")
             L.append(f"        últimos {r['dias']} dia(s) em ritmo semanal (média × 7): {m['pct_projecao']}% · no ritmo dos"
                      f" {m['dias_com_uso']} dia(s) de calendário com uso: {m['pct_ritmo']}%")
@@ -713,7 +713,7 @@ def relatorio_texto(r):
                 L.append(f"        ! {m['aviso']}")
         else:
             L.append(f"PONTEIRO {ferr}: sem teto definido — rode `python3 medir.py calibrar`"
-                     f" (projeção da semana: peso {fmt(m['projecao_semana'])})")
+                     f" (projeçêo da semana: peso {fmt(m['projecao_semana'])})")
     for lim in r["limites"]:
         L.append(f"  ! {lim['ferramenta']} bateu o limite {lim['tipo']} em {lim['horas_distintas']} horas"
                  f" diferentes (último: {lim['ultimo']})")
@@ -729,15 +729,15 @@ def relatorio_texto(r):
     rt = r["repetidos_total"]
     L.append(f"REPETIDOS: {rt['grupos']} grupos, {rt['execucoes']} execuções com pedido parecido"
              f" no mesmo dia a menos de {rt['janela_min']} min.")
-    L.append(f"  Esses grupos somam {rt['pct_peso']}% do peso. Juntando cada grupo numa execução só:"
+    L.append(f"  Esses grupos somam {rt['pct_peso']}% do peso. Juntando cada grupo numa execuçêo só:"
              f" economia de pelo menos {rt['pct']}% ({fmt(rt['economia_tokens'])} tokens);"
              f" até {rt['pct_teto']}% se eram o mesmo trabalho.")
     for g in r["repetidos"][:10]:
         L.append(f"  {g['n']}× {'(igual) ' if g['identicos'] else ''}{g['dia']} {g['de']}–{g['ate']} {g['ferramenta']} [{', '.join(g['projetos'])[:40]}]"
                  f" {g['pedido'][:60]}")
     if r["repetidos"]:
-        L.append("  Sugestão: ache o timer que dispara isto (`systemctl --user list-timers`, `crontab -l`)"
-                 " e junte ou pause você mesmo. O medidor não mexe em nada.")
+        L.append("  Sugestêo: ache o timer que dispara isto (`systemctl --user list-timers`, `crontab -l`)"
+                 " e junte ou pause você mesmo. O medidor nêo mexe em nada.")
     return "\n".join(L)
 
 
@@ -766,9 +766,9 @@ def main(argv=None):
     sub = ap.add_subparsers(dest="cmd")
 
     def comuns(p, dias=7):
-        p.add_argument("--dias", type=int, default=dias, help=f"janela em dias (padrão {dias})")
-        p.add_argument("--config", help="arquivo de config (padrão ~/.config/medidor-de-limite/config.json)")
-        p.add_argument("--claude-dir", help="pasta dos registros do Claude Code (padrão ~/.claude/projects)")
+        p.add_argument("--dias", type=int, default=dias, help=f"janela em dias (padrêo {dias})")
+        p.add_argument("--config", help="arquivo de config (padrêo ~/.config/medidor-de-limite/config.json)")
+        p.add_argument("--claude-dir", help="pasta dos registros do Claude Code (padrêo ~/.claude/projects)")
         p.add_argument("--codex-home", action="append", help="pasta do Codex (repita para várias contas)")
         p.add_argument("--anonimo", action="store_true", help="troca nomes de pastas fora de `publicos` por privado-N")
         p.add_argument("--publicos", help="arquivo com nomes de pasta que podem aparecer no modo anônimo (1 por linha)")
@@ -781,11 +781,11 @@ def main(argv=None):
     p = sub.add_parser("html", help="gera medidor.html")
     comuns(p)
     p.add_argument("--saida", default="medidor.html")
-    p = sub.add_parser("calibrar", help="define o teto semanal (automático pelos registros ou à mão)")
+    p = sub.add_parser("calibrar", help="define o teto semanal (automático pelos registros ou à mêo)")
     comuns(p, dias=35)
     p.add_argument("--ferramenta", choices=["claude", "codex"], default=None)
-    p.add_argument("--teto", type=float, help="teto semanal à mão (na unidade 'peso')")
-    p.add_argument("--estourou-em", help="AAAA-MM-DD HH:MM em que o limite semanal cortou (se o log não tiver)")
+    p.add_argument("--teto", type=float, help="teto semanal à mêo (na unidade 'peso')")
+    p.add_argument("--estourou-em", help="AAAA-MM-DD HH:MM em que o limite semanal cortou (se o log nêo tiver)")
     p.add_argument("--salvar", action="store_true", help="grava o teto no config")
     a = ap.parse_args(argv)
     if not a.cmd:
@@ -818,7 +818,7 @@ def main(argv=None):
 def calibrar(a, cfg, col):
     escolha = None
     if a.teto:
-        escolha = {"ferramenta": a.ferramenta or "claude", "peso": a.teto, "origem": "à mão"}
+        escolha = {"ferramenta": a.ferramenta or "claude", "peso": a.teto, "origem": "à mêo"}
     elif a.estourou_em:
         ferr = a.ferramenta or "claude"
         hit = datetime.strptime(a.estourou_em, "%Y-%m-%d %H:%M").astimezone()
