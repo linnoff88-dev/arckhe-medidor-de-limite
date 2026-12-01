@@ -1,25 +1,26 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
+<link rel="icon" href="/capa/favicon.ico" type="image/x-icon">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>medidor-de-limite — adónde va el límite de tu suscripción</title>
 <meta name="description" content="Lee los registros locales de Claude Code y Codex y muestra quién gasta y quién repite: indicador verde, amarillo o rojo, top 10 y tareas repetidas. Solo lectura, sin internet.">
-<link rel="alternate" hreflang="pt-BR" href="https://linnoff88-dev.github.io/arckhe-/guia/">
-<link rel="alternate" hreflang="en" href="https://linnoff88-dev.github.io/arckhe-/guia/en/">
-<link rel="alternate" hreflang="es" href="https://linnoff88-dev.github.io/arckhe-/guia/es/">
+<link rel="alternate" hreflang="pt-BR" href="https://linnoff88-dev.github.io/arckhe-medidor-de-limite/guia/">
+<link rel="alternate" hreflang="en" href="https://linnoff88-dev.github.io/arckhe-medidor-de-limite/guia/en/">
+<link rel="alternate" hreflang="es" href="https://linnoff88-dev.github.io/arckhe-medidor-de-limite/guia/es/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <style>
   :root{
-    --bg:#0c0c10; --bg2:#14141b; --card:#16161e; --line:#272730;
-    --txt:#e9e9ee; --mut:#9a9aa6; --amb:#FACC15; --amb2:#f0c070; --sky:#38bdf8; --pro:#cbd5e1;
+    --bg:#0a0a14; --bg2:#14141f; --card:#1a1a2e; --line:#26263a;
+    --txt:#e8e6e0; --mut:#9a97a8; --amb:#6C67BD; --amb2:#aa85b1; --sky:#697B93; --pro:#cbd5e1;
     color-scheme:dark;
   }
   body.light{
-    --bg:#f6f7f9; --bg2:#eceef2; --card:#ffffff; --line:#e1e3ea;
-    --txt:#1a1a22; --mut:#5b5b68; --amb:#a16207; --amb2:#a16207; --sky:#0369a1; --pro:#b45309;
+    --bg:#0a0a14; --bg2:#14141f; --card:#ffffff; --line:#e1e3ea;
+    --txt:#1a1a22; --mut:#5b5b68; --amb:#6C67BD; --amb2:#6C67BD; --sky:#697B93; --pro:#b45309;
     color-scheme:light;
   }
   body.light .hero .glow{opacity:.5}
@@ -50,7 +51,7 @@
   .lang a{color:var(--mut);padding:.2em .45em;border-radius:6px} .lang a.on{color:var(--amb);background:rgba(250,204,21,.12)}
   .tgl{background:var(--bg2);border:1px solid var(--line);color:var(--txt);width:38px;height:38px;border-radius:10px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;font-size:1.05rem}
   .tgl:hover{border-color:var(--amb)}
-  .btn{display:inline-block;background:var(--amb);color:#1a1206;font-weight:600;padding:.6em 1.05em;border-radius:10px;font-family:Sora}
+  .btn{display:inline-block;background:var(--amb);color:#0a0a14;font-weight:600;padding:.6em 1.05em;border-radius:10px;font-family:Sora}
   .btn.ghost{background:transparent;color:var(--txt);border:1px solid var(--line)}
   @media(max-width:1000px){nav .links a.sec{display:none}}
   @media(max-width:520px){nav .wrap{gap:8px;padding:8px 14px;height:auto;flex-wrap:wrap} nav .links{gap:8px;margin-left:0;width:100%;justify-content:space-between} nav .btn{padding:.45em .7em;font-size:.82rem} .tgl{width:34px;height:34px}}
@@ -84,7 +85,7 @@
   .step{display:grid;grid-template-columns:46px minmax(0,1fr);gap:16px;margin-bottom:26px}
   .step>div,.card{min-width:0}
   p code,li code,td code{overflow-wrap:anywhere}
-  .step .b{width:46px;height:46px;border-radius:12px;background:var(--amb);color:#1a1206;font-family:Sora;font-weight:800;font-size:1.25rem;display:flex;align-items:center;justify-content:center}
+  .step .b{width:46px;height:46px;border-radius:12px;background:var(--amb);color:#0a0a14;font-family:Sora;font-weight:800;font-size:1.25rem;display:flex;align-items:center;justify-content:center}
   .step h3{font-size:1.12rem;margin-bottom:.3em}
   .step p{color:var(--mut);margin:.2em 0 .7em}
   .ex{display:grid;grid-template-columns:1fr 1fr;gap:18px}
@@ -118,7 +119,7 @@
     <a class="sec" href="#exemplos">Ejemplo</a>
     <span class="lang"><a href="../">PT</a><a href="../en/">EN</a><a class="on" href="./">ES</a></span>
     <button class="tgl" id="themeToggle" aria-label="Cambiar tema" title="Cambiar tema">🌙</button>
-    <a class="btn" href="https://github.com/linnoff88-dev/medidor-de-limite" target="_blank" rel="noopener">GitHub</a>
+    <a class="btn" href="https://github.com/linnoff88-dev/arckhe-medidor-de-limite" target="_blank" rel="noopener">GitHub</a>
   </div>
 </div></nav>
 
@@ -131,10 +132,10 @@
       <p class="lead">Un indicador verde, amarillo o rojo, los proyectos que más consumen y los robots que repiten el mismo trabajo.</p>
       <div class="cta">
         <a class="btn" href="#guia">Empezar la guía</a>
-        <a class="btn ghost" href="https://github.com/linnoff88-dev/medidor-de-limite" target="_blank" rel="noopener">Ver en GitHub</a>
+        <a class="btn ghost" href="https://github.com/linnoff88-dev/arckhe-medidor-de-limite" target="_blank" rel="noopener">Ver en GitHub</a>
       </div>
     </div>
-    <figure><img src="../assets/banner-es.jpg" alt="Banner: quién consumió tu límite, con un indicador casi en rojo"></figure>
+    <figure><img src="../assets/../capa/capa.png" alt="Banner: quién consumió tu límite, con un indicador casi en rojo"></figure>
   </div>
 </header>
 
@@ -154,7 +155,7 @@
   <span class="chip">Qué es</span>
   <h2>Un indicador para tu suscripción</h2>
   <p class="sub">El plan dice que tienes un límite semanal, pero no dice cuántos tokens son ni quién los consume. El medidor lo calcula a partir de tus propios registros.</p>
-  <figure style="margin:0 0 26px;border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:0 30px 80px -30px #000"><img src="../assets/banner-grade-es.jpg" alt="Banner con seis funciones: indicador semanal, proyectos principales, rutinas, tareas repetidas, límite calibrado y todo local" loading="lazy" style="width:100%;display:block"></figure>
+  <figure style="margin:0 0 26px;border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:0 30px 80px -30px #000"><img src="../assets/../capa/capa.png" alt="Banner con seis funciones: indicador semanal, proyectos principales, rutinas, tareas repetidas, límite calibrado y todo local" loading="lazy" style="width:100%;display:block"></figure>
   <div class="grid g3">
     <div class="card"><h3>⏱️ Indicador semanal</h3><p>Verde por debajo del 70% del límite, amarillo hasta el 90% y rojo por encima. Siempre con la etiqueta escrita, no solo el color.</p></div>
     <div class="card"><h3>📊 Quién consume</h3><p>Top 10 por carpeta de proyecto, por sesión y por rutina (las tareas de robot agrupadas por el primer pedido).</p></div>
@@ -201,7 +202,7 @@
   <div class="step"><div class="b">1</div><div>
     <h3>Descarga el medidor</h3>
     <p>Es una carpeta con un archivo Python y la página del indicador. No instala nada en el sistema.</p>
-<pre><span class="k">git clone https://github.com/linnoff88-dev/medidor-de-limite.git</span>
+<pre><span class="k">git clone https://github.com/linnoff88-dev/arckhe-medidor-de-limite.git</span>
 <span class="k">cd medidor-de-limite</span></pre>
   </div></div>
 
@@ -247,7 +248,7 @@
 <section id="exemplos"><div class="wrap">
   <span class="chip">Ejemplo real</span>
   <h2>La computadora del ARCKHÉ en 7 días</h2>
-  <p class="sub">Medido el 08/11/2026, con <code>--anonimo</code>. Los archivos completos están en la carpeta <code>exemplos/</code> del repositorio; la página está <a href="https://linnoff88-dev.github.io/arckhe-/exemplos/medidor.html" target="_blank" rel="noopener">en vivo aquí</a>.</p>
+  <p class="sub">Medido el 08/11/2026, con <code>--anonimo</code>. Los archivos completos están en la carpeta <code>exemplos/</code> del repositorio; la página está <a href="https://linnoff88-dev.github.io/arckhe-medidor-de-limite/arckhe-/exemplos/medidor.html" target="_blank" rel="noopener">en vivo aquí</a>.</p>
   <div class="grid g4" style="margin-bottom:22px">
     <div class="card"><h3 class="amb" style="font-size:1.6rem">4,3 mil millones</h3><p>tokens procesados en Claude Code en 7 días; el 96% eran caché leída</p></div>
     <div class="card"><h3 class="amb" style="font-size:1.6rem">81,9%</h3><p>del límite semanal usado desde el lunes a las 21 h: indicador amarillo</p></div>
@@ -274,7 +275,7 @@
   <div class="wrap">
     <div class="pill">Python 3 (solo biblioteca estándar)</div><div class="pill">Claude Code</div><div class="pill">Codex</div><div class="pill">Sin internet</div>
     <p style="margin-top:18px">medidor-de-limite · abierto y gratuito, licencia MIT ·
-      <a href="https://github.com/linnoff88-dev/medidor-de-limite">linnoff88-dev/medidor-de-limite</a> ·
+      <a href="https://github.com/linnoff88-dev/arckhe-medidor-de-limite">linnoff88-dev/medidor-de-limite</a> ·
       <a href="https://ARCKHÉ AI">ARCKHÉ AI</a></p>
   </div>
 </footer>

@@ -1,6 +1,6 @@
 # medidor-de-limite
 
-[![Who used up your limit?](guia/assets/banner-en.jpg)](https://linnoff88-dev.github.io/arckhe-/guia/en/)
+[![Who used up your limit?](guia/assets/capa/capa.png)](https://linnoff88-dev.github.io/arckhe-medidor-de-limite/guia/en/)
 
 **🇧🇷 [Português](README.md) · 🇺🇸 [English](README.en.md) · 🇪🇸 [Español](README.es.md)**
 
@@ -12,12 +12,12 @@ A usage meter that reads the logs Claude Code and Codex already save on your com
 
 ## 📖 User guide
 
-Full guide (landing page + walkthrough): **https://linnoff88-dev.github.io/arckhe-/guia/en/**
+Full guide (landing page + walkthrough): **https://linnoff88-dev.github.io/arckhe-medidor-de-limite/guia/en/**
 
 ## Quick start
 
 ```bash
-git clone https://github.com/linnoff88-dev/medidor-de-limite.git
+git clone https://github.com/linnoff88-dev/arckhe-medidor-de-limite.git
 cd medidor-de-limite
 python3 medir.py relatorio
 ```
@@ -64,7 +64,7 @@ The meter only makes suggestions. You decide whether to combine runs or pause th
 
 ## Real-world example (ARCKHÉ machine, 08/11/2026)
 
-In `exemplos/`: `relatorio.txt`, `relatorio.json`, `medidor.html`, and screenshots at 1440 px and 390 px. Live: https://linnoff88-dev.github.io/arckhe-/exemplos/medidor.html. Generated with `--anonimo`: private project folders become `privado-N`, and their requests aren’t shown.
+In `exemplos/`: `relatorio.txt`, `relatorio.json`, `medidor.html`, and screenshots at 1440 px and 390 px. Live: https://linnoff88-dev.github.io/arckhe-medidor-de-limite/arckhe-/exemplos/medidor.html. Generated with `--anonimo`: private project folders become `privado-N`, and their requests aren’t shown.
 
 - Claude Code: 4.3 billion processed tokens in 7 days (96% cache read), 1,059 sessions, 999 from bots and timers.
 - Codex: 189 million tokens, 1,039 sessions, all `codex exec`.
@@ -88,7 +88,7 @@ Config at `~/.config/arckhe-medidor-de-limite/config.json` (ceilings, weights, p
 
 | # | Step | Command | Who does it |
 |---|---|---|---|
-| 1 | Download | `git clone https://github.com/linnoff88-dev/medidor-de-limite.git` | 🧠 you |
+| 1 | Download | `git clone https://github.com/linnoff88-dev/arckhe-medidor-de-limite.git` | 🧠 you |
 | 2 | First read (7 days) | `python3 medir.py relatorio` | ⚙️ script |
 | 3 | Find the ceiling in the week you hit it | `python3 medir.py calibrar --salvar` | ⚙️ script (you check) |
 | 4 | View the indicator and bars | `python3 medir.py html` and open `medidor.html` | ⚙️ script |

@@ -1,6 +1,6 @@
 # medidor-de-limite
 
-[![Quién consumió tu límite](guia/assets/banner-es.jpg)](https://linnoff88-dev.github.io/arckhe-/guia/es/)
+[![Quién consumió tu límite](guia/assets/capa/capa.png)](https://linnoff88-dev.github.io/arckhe-medidor-de-limite/guia/es/)
 
 **🇧🇷 [Português](README.md) · 🇺🇸 [English](README.en.md) · 🇪🇸 [Español](README.es.md)**
 
@@ -12,12 +12,12 @@ Un medidor que lee los registros que Claude Code y Codex ya guardan en tu comput
 
 ## 📖 Guía de uso
 
-Guía completa (página de inicio + paso a paso): **https://linnoff88-dev.github.io/arckhe-/guia/es/**
+Guía completa (página de inicio + paso a paso): **https://linnoff88-dev.github.io/arckhe-medidor-de-limite/guia/es/**
 
 ## Inicio rápido
 
 ```bash
-git clone https://github.com/linnoff88-dev/medidor-de-limite.git
+git clone https://github.com/linnoff88-dev/arckhe-medidor-de-limite.git
 cd medidor-de-limite
 python3 medir.py relatorio
 ```
@@ -64,7 +64,7 @@ El medidor solo sugiere. Tú decides si agrupas las ejecuciones o pausas el temp
 
 ## Ejemplo real (computadora del ARCKHÉ, 08/11/2026)
 
-En `exemplos/`: `relatorio.txt`, `relatorio.json`, `medidor.html` e imágenes en 1440 px y 390 px. En vivo: https://linnoff88-dev.github.io/arckhe-/exemplos/medidor.html. Generado con `--anonimo`: las carpetas de proyectos privados se reemplazan por `privado-N` y sus solicitudes no se muestran.
+En `exemplos/`: `relatorio.txt`, `relatorio.json`, `medidor.html` e imágenes en 1440 px y 390 px. En vivo: https://linnoff88-dev.github.io/arckhe-medidor-de-limite/arckhe-/exemplos/medidor.html. Generado con `--anonimo`: las carpetas de proyectos privados se reemplazan por `privado-N` y sus solicitudes no se muestran.
 
 - Claude Code: 4,3 mil millones de tokens procesados en 7 días (96% de caché leída), 1.059 sesiones, 999 de robots y temporizadores.
 - Codex: 189 millones de tokens, 1.039 sesiones, todas `codex exec`.
@@ -88,7 +88,7 @@ Configuración en `~/.config/arckhe-medidor-de-limite/config.json` (límites, pe
 
 | # | Paso | Comando | Quién lo hace |
 |---|---|---|---|
-| 1 | Descargar | `git clone https://github.com/linnoff88-dev/medidor-de-limite.git` | 🧠 tú |
+| 1 | Descargar | `git clone https://github.com/linnoff88-dev/arckhe-medidor-de-limite.git` | 🧠 tú |
 | 2 | Primera lectura (7 días) | `python3 medir.py relatorio` | ⚙️ script |
 | 3 | Encontrar el límite en la semana en que se alcanzó | `python3 medir.py calibrar --salvar` | ⚙️ script (tú lo verificas) |
 | 4 | Ver el indicador y las barras | `python3 medir.py html` y abrir `medidor.html` | ⚙️ script |
