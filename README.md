@@ -1,6 +1,6 @@
 # medidor-de-limite
 
-[![Quem comeu seu limite](capa/capa.png)](https://linnoff88-dev.github.io/arckhe-medidor-de-limite/guia/)
+[![Quem comeu seu limite](capa/capa.png)](https://linnoff88-dev.github.io/arckhe-medidor-de-limite/guia/index.html)
 
 **🇧🇷 [Português](README.md) · 🇺🇸 [English](README.en.md) · 🇪🇸 [Español](README.es.md)**
 
@@ -112,4 +112,4 @@ Só leitura. Não imprime o conteúdo das conversas: só números e o início do
 
 ---
 
-Feito pelo [ARCKHÉ AI](https://linnoff88-dev.github.io/arckhe-medidor-de-limite) · conteúdo aberto e gratuito · licença MIT
+Feito pelo [ARCKHÉ AI](https://linnoff88-dev.github.io/arckhe-medidor-de-limite/guia/index.html) · conteúdo aberto e gratuito · licença MIT
