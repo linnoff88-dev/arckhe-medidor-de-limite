@@ -82,7 +82,7 @@ python3 medir.py relatorio --codex-home ~/.codex-2
 python3 medir.py relatorio --janela 30 --similar 0.9
 ```
 
-Config at `~/.config/medidor-de-limite/config.json` (ceilings, weights, project folder `raizes`, `publicos`, `codex_homes`).
+Config at `~/.config/arckhe-medidor-de-limite/config.json` (ceilings, weights, project folder `raizes`, `publicos`, `codex_homes`).
 
 ## The process, from start to finish
 

@@ -1,8 +1,8 @@
 ï»¿# medidor-de-limite
 
 <div align="center">
-  <img src="capa/logo.svg" alt="Arckhé AI" height="48" />
-  <p><strong>Arckhé AI</strong></p>
+  <img src="capa/logo.svg" alt="ARCKHÉ AI" height="48" />
+  <p><strong>ARCKHÉ AI</strong></p>
 </div>
 
 
@@ -88,7 +88,7 @@ python3 medir.py relatorio --codex-home ~/.codex-2
 python3 medir.py relatorio --janela 30 --similar 0.9
 ```
 
-Config em `~/.config/medidor-de-limite/config.json` (tetos, pesos, `raizes` das pastas de projeto, `publicos`, `codex_homes`).
+Config em `~/.config/arckhe-medidor-de-limite/config.json` (tetos, pesos, `raizes` das pastas de projeto, `publicos`, `codex_homes`).
 
 ## O processo, do inêÂ­cio ao fim
 
@@ -123,6 +123,6 @@ Feito pelo [ARCKHÉ AI](https://ARCKHÉ AI) êÂ· conteêÂºdo aberto e gr
 ---
 
 <div align="center">
-  <img src="capa/logo.svg" alt="Arckhé AI" height="32" />
-  <p><strong>Arckhé AI</strong></p>
+  <img src="capa/logo.svg" alt="ARCKHÉ AI" height="32" />
+  <p><strong>ARCKHÉ AI</strong></p>
 </div>

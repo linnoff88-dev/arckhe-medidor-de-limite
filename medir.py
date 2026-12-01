@@ -26,7 +26,7 @@ except ImportError:  # Python < 3.9
 
 VERSAO = "1.0.0"
 AQUI = os.path.dirname(os.path.abspath(__file__))
-CONFIG_PADRAO = os.path.expanduser("~/.config/medidor-de-limite/config.json")
+CONFIG_PADRAO = os.path.expanduser("~/.config/arckhe-medidor-de-limite/config.json")
 
 # Pesos por tipo de token, na proporçêo do preço público de cada fornecedor.
 # Servem para comparar sessões entre si; o teto é calibrado na MESMA unidade.
@@ -767,7 +767,7 @@ def main(argv=None):
 
     def comuns(p, dias=7):
         p.add_argument("--dias", type=int, default=dias, help=f"janela em dias (padrêo {dias})")
-        p.add_argument("--config", help="arquivo de config (padrêo ~/.config/medidor-de-limite/config.json)")
+        p.add_argument("--config", help="arquivo de config (padrêo ~/.config/arckhe-medidor-de-limite/config.json)")
         p.add_argument("--claude-dir", help="pasta dos registros do Claude Code (padrêo ~/.claude/projects)")
         p.add_argument("--codex-home", action="append", help="pasta do Codex (repita para várias contas)")
         p.add_argument("--anonimo", action="store_true", help="troca nomes de pastas fora de `publicos` por privado-N")
