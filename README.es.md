@@ -112,4 +112,4 @@ Solo lectura. No imprime el contenido de las conversaciones: solo números y el 
 
 ---
 
-Hecho por [ARCKHÉ AI](https://ARCKHÉ AI) · contenido abierto y gratuito · licencia MIT
+Hecho por [ARCKHÉ AI](https://linnoff88-dev.github.io/arckhe-ai/) · contenido abierto y gratuito · licencia MIT

@@ -112,4 +112,4 @@ Read only. It doesn’t print conversation contents: only numbers and the start 
 
 ---
 
-Made by [ARCKHÉ AI](https://ARCKHÉ AI) · open and free content · MIT License
+Made by [ARCKHÉ AI](https://linnoff88-dev.github.io/arckhe-ai/) · open and free content · MIT License
