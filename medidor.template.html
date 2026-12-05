@@ -1,132 +1,42 @@
-<!DOCTYPE html>
-<html lang="pt-BR">
-<head>
-<link rel="icon" href="/capa/favicon.ico" type="image/x-icon">
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Medidor de limite</title>
-<meta name="description" content="Para onde vai o limite da sua assinatura: quem gasta e quem repete, lido dos registros locais do Claude Code e do Codex.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-<style>
-  :root{
-    --bg:#0a0a14; --bg2:#14141f; --card:#1a1a2e; --line:#26263a;
-    --txt:#e8e6e0; --mut:#9a97a8; --amb:#6C67BD; --ok:#4ade80; --warn:#6C67BD; --bad:#f87171; --sky:#697B93;
-    --cx:#a78bfa;
-    color-scheme:dark;
-  }
-  @media (prefers-color-scheme: light){
-    :root:not([data-theme="dark"]){
-      --bg:#0a0a14; --bg2:#14141f; --card:#ffffff; --line:#e1e3ea;
-      --txt:#1a1a22; --mut:#5b5b68; --amb:#6C67BD; --ok:#15803d; --warn:#6C67BD; --bad:#b91c1c; --sky:#697B93;
-      --cx:#6d28d9; color-scheme:light;
+<!DOCTYPE html> <html lang="pt-BR"> <head> <script> (function () {
+    try {
+      var html = document.documentElement;
+      var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+      var p = clone(DEF);
+      function clone(o) { var r = {}; for (var x in o) r[x] = o[x]; return r; }
+      try {
+        var raw = localStorage.getItem('arckhe.prefs');
+        if (raw) {
+          var parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            for (var k in DEF) if (parsed[k] != null) p[k] = parsed[k];
+          }
+        }
+      } catch (e) { p = clone(DEF); }
+      var THEMES = { 'papel': { attr: 'papel', cs: 'light' }, 'sepia': { attr: 'sepia', cs: 'light' }, 'escuro': { attr: 'escuro', cs: 'dark' }, 'dark': { attr: 'escuro', cs: 'dark' } };
+      var t = THEMES[p.theme] || THEMES['papel'];
+      html.setAttribute('data-theme', t.attr);
+      html.style.colorScheme = t.cs;
+      var font = (p.font === 'sans' || p.font === 'hyperlegible') ? p.font : 'serif';
+      html.setAttribute('data-font', font);
+      var s = html.style;
+      var scale = (+p.fontScale || 100);
+      s.setProperty('--fontscale', scale + '%');
+      html.setAttribute('data-fontscale', String(scale));
+      var lw = (+p.lineWidth || 66);
+      s.setProperty('--measure', lw + 'ch');
+      html.setAttribute('data-line-width', lw <= 62 ? 'estreito' : (lw >= 70 ? 'largo' : 'medio'));
+    } catch (err) {
+      try { document.documentElement.setAttribute('data-theme', 'papel'); document.documentElement.style.colorScheme = 'light'; } catch (e) {}
     }
-  }
-  *{box-sizing:border-box}
-  body{margin:0;background:var(--bg);color:var(--txt);font:16px/1.6 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
-  h1,h2,h3{font-family:Sora,sans-serif;line-height:1.15;margin:0}
-  .wrap{max-width:1160px;margin:0 auto;padding:0 16px}
-  header{border-bottom:1px solid var(--line);padding:28px 0 22px}
-  .chip{font-family:Sora;font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;color:var(--amb);font-weight:600}
-  h1{font-size:clamp(1.7rem,4.5vw,2.6rem);font-weight:800;letter-spacing:-.02em;margin-top:6px}
-  .mut{color:var(--mut)}
-  .sub{color:var(--mut);margin:.4em 0 0;font-size:.95rem}
-  section{padding:26px 0;border-bottom:1px solid var(--line)}
-  h2{font-size:1.3rem;margin-bottom:14px}
-  .grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}
-  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;min-width:0}
-  .card h3{font-size:1rem;margin-bottom:6px}
-  .gauge{width:100%;max-width:340px;display:block;margin:0 auto}
-  .gauge text{font-family:Sora;fill:var(--txt)}
-  .needle{transform-origin:150px 150px;transition:transform 1.6s cubic-bezier(.2,.9,.2,1)}
-  .estado{display:inline-block;font-family:Sora;font-weight:800;font-size:.8rem;letter-spacing:.12em;padding:.25em .7em;border-radius:999px;border:1px solid currentColor}
-  .estado.verde{color:var(--ok)} .estado.amarelo{color:var(--warn)} .estado.vermelho{color:var(--bad)} .estado.cinza{color:var(--mut)}
-  .big{font-family:Sora;font-weight:800;font-size:2rem;letter-spacing:-.02em}
-  .kv{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;font-size:.92rem}
-  .kv dt{color:var(--mut)} .kv dd{margin:0;text-align:right;font-variant-numeric:tabular-nums}
-  .bars{display:flex;flex-direction:column;gap:10px}
-  .bar{display:grid;grid-template-columns:1fr auto;gap:2px 10px;font-size:.92rem}
-  .bar .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
-  .bar .pc{font-variant-numeric:tabular-nums;font-family:Sora;font-weight:600}
-  .bar .tr{grid-column:1/-1;height:10px;background:var(--bg2);border-radius:999px;overflow:hidden}
-  .bar .tr i{display:block;height:100%;background:var(--amb);border-radius:999px;width:0;transition:width 1.2s ease}
-  .bar .tr i.cx{background:var(--cx)}
-  .bar .meta{grid-column:1/-1;color:var(--mut);font-size:.82rem}
-  .dias{display:flex;gap:6px;align-items:flex-end;height:150px;padding-top:10px}
-  .dia{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;min-width:0;height:100%;justify-content:flex-end}
-  .dia .col{width:100%;max-width:46px;display:flex;flex-direction:column-reverse;border-radius:6px 6px 0 0;overflow:hidden}
-  .dia .col i{display:block;background:var(--amb)} .dia .col i.cx{background:var(--cx)}
-  .dia small{font-size:.75rem;color:var(--mut)}
-  .leg{display:flex;gap:16px;flex-wrap:wrap;font-size:.85rem;color:var(--mut);margin-top:8px}
-  .leg b{display:inline-block;width:12px;height:12px;border-radius:3px;background:var(--amb);vertical-align:-1px;margin-right:6px}
-  .leg b.cx{background:var(--cx)}
-  table{width:100%;border-collapse:collapse;font-size:.9rem}
-  th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
-  th{color:var(--mut);font-weight:500;font-size:.8rem;text-transform:uppercase;letter-spacing:.08em}
-  td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
-  .tw{overflow-x:auto}
-  .rep td:nth-child(3){word-break:break-word}
-  .aviso{background:var(--bg2);border:1px solid var(--line);border-left:3px solid var(--amb);border-radius:10px;padding:12px 14px;font-size:.92rem}
-  .alerta{border-left-color:var(--bad)}
-  footer{padding:24px 0 40px;color:var(--mut);font-size:.85rem}
-  footer a{color:var(--sky)}
-  @media(max-width:520px){ .big{font-size:1.6rem} table{font-size:.85rem} th:nth-child(4),td:nth-child(4){display:none} }
-</style>
-</head>
-<body>
-<header><div class="wrap">
-  <div class="chip">medidor-de-limite</div>
-  <h1>Para onde vai o seu limite</h1>
-  <p class="sub" id="cab"></p>
-</div></header>
-
-<main class="wrap">
-  <section>
-    <h2>Ponteiro da semana</h2>
-    <div class="grid" id="medidores"></div>
-    <p class="aviso" id="avisos" style="margin-top:16px"></p>
-  </section>
-
-  <section>
-    <h2>Quem gastou (por projeto)</h2>
-    <div class="grid">
-      <div class="card"><h3>Top 10 pastas</h3><div class="bars" id="projetos"></div></div>
-      <div class="card"><h3>Top 10 rotinas (robôs e timers)</h3><div class="bars" id="rotinas"></div></div>
-    </div>
-  </section>
-
-  <section>
-    <h2>Dia a dia</h2>
-    <div class="card"><div class="dias" id="dias"></div>
-      <div class="leg"><span><b></b>Claude Code</span><span><b class="cx"></b>Codex</span><span>altura = peso do dia</span></div>
-    </div>
-  </section>
-
-  <section>
-    <h2>Quem repete</h2>
-    <p class="aviso" id="reptot"></p>
-    <div class="tw" style="margin-top:12px"><table class="rep">
-      <thead><tr><th>Vezes</th><th>Quando</th><th>Pedido (início)</th><th>Pasta</th><th>Economia</th></tr></thead>
-      <tbody id="repetidos"></tbody>
-    </table></div>
-  </section>
-</main>
-
-<footer><div class="wrap">
-  Só leitura: o medidor nêo pausa, nêo apaga e nêo envia nada. Gerado pelo <code>medir.py html</code>.
-  · <a href="https://linnoff88-dev.github.io/arckhe-ai/">ARCKHÉ AI</a>
-</div></footer>
-
-<script>
-const D = /*__DADOS__*/null;
+  })(); </script> <link rel="icon" href="/capa/favicon.ico" type="image/x-icon"> <meta charset="utf-8"> <meta name="viewport" content="width=device-width,initial-scale=1"> <title>Medidor de limite</title> <meta name="description" content="Para onde vai o limite da sua assinatura: quem gasta e quem repete, lido dos registros locais do Claude Code e do Codex."> <link rel="preconnect" href="https://fonts.googleapis.com"> <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin> <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&family=Atkinson+Hyperlegible&display=swap" rel="stylesheet"> <style>:root{--bg:#0a0a14;--bg2:#14141f;--card:#1a1a2e;--line:#26263a;--txt:#e8e6e0;--mut:#9a97a8;--amb:#6C67BD;--ok:#4ade80;--warn:#6C67BD;--bad:#f87171;--sky:#697B93;--cx:#a78bfa;color-scheme:dark}@media (prefers-color-scheme:light){:root:not([data-theme=dark]){--bg:#0a0a14;--bg2:#14141f;--card:#ffffff;--line:#e1e3ea;--txt:#1a1a22;--mut:#5b5b68;--amb:#6C67BD;--ok:#15803d;--warn:#6C67BD;--bad:#b91c1c;--sky:#697B93;--cx:#6d28d9;color-scheme:light}}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--txt);font:16px/1.6 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}h1,h2,h3{font-family:Sora,sans-serif;line-height:1.15;margin:0}.wrap{max-width:1160px;margin:0 auto;padding:0 16px}header{border-bottom:1px solid var(--line);padding:28px 0 22px}.chip{font-family:Sora;font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;color:var(--amb);font-weight:600}h1{font-size:clamp(1.7rem,4.5vw,2.6rem);font-weight:800;letter-spacing:-.02em;margin-top:6px}.mut{color:var(--mut)}.sub{color:var(--mut);margin:.4em 0 0;font-size:.95rem}section{padding:26px 0;border-bottom:1px solid var(--line)}h2{font-size:1.3rem;margin-bottom:14px}.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;min-width:0}.card h3{font-size:1rem;margin-bottom:6px}.gauge{width:100%;max-width:340px;display:block;margin:0 auto}.gauge text{font-family:Sora;fill:var(--txt)}.needle{transform-origin:150px 150px;transition:transform 1.6s cubic-bezier(.2,.9,.2,1)}.estado{display:inline-block;font-family:Sora;font-weight:800;font-size:.8rem;letter-spacing:.12em;padding:.25em .7em;border-radius:999px;border:1px solid currentColor}.estado.verde{color:var(--ok)}.estado.amarelo{color:var(--warn)}.estado.vermelho{color:var(--bad)}.estado.cinza{color:var(--mut)}.big{font-family:Sora;font-weight:800;font-size:2rem;letter-spacing:-.02em}.kv{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;font-size:.92rem}.kv dt{color:var(--mut)}.kv dd{margin:0;text-align:right;font-variant-numeric:tabular-nums}.bars{display:flex;flex-direction:column;gap:10px}.bar{display:grid;grid-template-columns:1fr auto;gap:2px 10px;font-size:.92rem}.bar .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}.bar .pc{font-variant-numeric:tabular-nums;font-family:Sora;font-weight:600}.bar .tr{grid-column:1/-1;height:10px;background:var(--bg2);border-radius:999px;overflow:hidden}.bar .tr i{display:block;height:100%;background:var(--amb);border-radius:999px;width:0;transition:width 1.2s ease}.bar .tr i.cx{background:var(--cx)}.bar .meta{grid-column:1/-1;color:var(--mut);font-size:.82rem}.dias{display:flex;gap:6px;align-items:flex-end;height:150px;padding-top:10px}.dia{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;min-width:0;height:100%;justify-content:flex-end}.dia .col{width:100%;max-width:46px;display:flex;flex-direction:column-reverse;border-radius:6px 6px 0 0;overflow:hidden}.dia .col i{display:block;background:var(--amb)}.dia .col i.cx{background:var(--cx)}.dia small{font-size:.75rem;color:var(--mut)}.leg{display:flex;gap:16px;flex-wrap:wrap;font-size:.85rem;color:var(--mut);margin-top:8px}.leg b{display:inline-block;width:12px;height:12px;border-radius:3px;background:var(--amb);vertical-align:-1px;margin-right:6px}.leg b.cx{background:var(--cx)}table{width:100%;border-collapse:collapse;font-size:.9rem}td,th{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--mut);font-weight:500;font-size:.8rem;text-transform:uppercase;letter-spacing:.08em}td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}.tw{overflow-x:auto}.rep td:nth-child(3){word-break:break-word}.aviso{background:var(--bg2);border:1px solid var(--line);border-left:3px solid var(--amb);border-radius:10px;padding:12px 14px;font-size:.92rem}.alerta{border-left-color:var(--bad)}footer{padding:24px 0 40px;color:var(--mut);font-size:.85rem}footer a{color:var(--sky)}@media(max-width:520px){.big{font-size:1.6rem}table{font-size:.85rem}td:nth-child(4),th:nth-child(4){display:none}}/* arckhe-reading-controls */html[data-theme=papel]{--bg:#F7F4EC;--bg2:#EFEAD9;--card:#FFFFFF;--line:#E2DACB;--txt:#23201A;--mut:#6B6459;--amb:#6C67BD;--amb2:#AA85B1;--sky:#697B93}html[data-theme=sepia]{--bg:#F1E9D8;--bg2:#E9DFC8;--card:#FBF6E9;--line:#D9CBAE;--txt:#332A1C;--mut:#7C6A50;--amb:#6C67BD;--amb2:#AA85B1;--sky:#5A6E82}html[data-font=sans]{--serif:var(--sans)}html[data-font=hyperlegible]{--serif:"Atkinson Hyperlegible",system-ui,sans-serif;--sans:"Atkinson Hyperlegible",system-ui,sans-serif}html[data-fontscale="112"]{zoom:1.12}html[data-fontscale="125"]{zoom:1.25}html[data-fontscale="90"]{zoom:.9}html[data-line-width="62"],html[data-line-width=estreito]{--read:54ch}html[data-line-width="70"],html[data-line-width=largo]{--read:66ch}.rc-panel{position:fixed;left:14px;bottom:14px;z-index:9998;display:flex;flex-wrap:wrap;gap:4px;max-width:min(560px,calc(100vw - 28px));padding:6px;border-radius:12px;background:color-mix(in srgb,var(--bg,#0E0D14) 85%,transparent);border:1px solid var(--line,#2A2637);backdrop-filter:blur(8px)}.rc-group{display:flex;overflow:hidden;border:1px solid var(--line,#2A2637);border-radius:8px}.rc-btn{background:transparent;border:0;border-right:1px solid var(--line,#2A2637);color:var(--muted,#948DA6);font:600 11px/1 var(--mono,ui-monospace,monospace);letter-spacing:.04em;padding:6px 9px;cursor:pointer}.rc-group .rc-btn:last-child{border-right:0}.rc-btn:hover{color:var(--ink,#ECE6D9);background:rgba(128,128,128,.14)}.rc-btn.is-active,.rc-btn[aria-pressed=true]{background:var(--accent,#6C67BD);color:var(--accent-ink,#FFFFFF)}@media(max-width:640px){.rc-panel{left:8px;right:8px;max-width:none}}</style> </head> <body> <header><div class="wrap"> <div class="chip">medidor-de-limite</div> <h1>Para onde vai o seu limite</h1> <p class="sub" id="cab"></p> </div></header> <main class="wrap"> <section> <h2>Ponteiro da semana</h2> <div class="grid" id="medidores"></div> <p class="aviso" id="avisos" style="margin-top:16px"></p> </section> <section> <h2>Quem gastou (por projeto)</h2> <div class="grid"> <div class="card"><h3>Top 10 pastas</h3><div class="bars" id="projetos"></div></div> <div class="card"><h3>Top 10 rotinas (robôs e timers)</h3><div class="bars" id="rotinas"></div></div> </div> </section> <section> <h2>Dia a dia</h2> <div class="card"><div class="dias" id="dias"></div> <div class="leg"><span><b></b>Claude Code</span><span><b class="cx"></b>Codex</span><span>altura = peso do dia</span></div> </div> </section> <section> <h2>Quem repete</h2> <p class="aviso" id="reptot"></p> <div class="tw" style="margin-top:12px"><table class="rep"> <thead><tr><th>Vezes</th><th>Quando</th><th>Pedido (início)</th><th>Pasta</th><th>Economia</th></tr></thead> <tbody id="repetidos"></tbody> </table></div> </section> </main> <footer><div class="wrap"> Só leitura: o medidor não pausa, não apaga e não envia nada. Gerado pelo <code>medir.py html</code>. · <a href="https://linnoff88-dev.github.io/arckhe-ai/">Arckhé</a> </div></footer> <script> const D = /*__DADOS__*/null;
 const fmt = n => { n = +n || 0; for (const [l,s] of [[1e9,' bi'],[1e6,' mi'],[1e3,' mil']]) if (Math.abs(n) >= l) return (n/l).toFixed(1).replace('.',',')+s; return Math.round(n)+''; };
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const NOME = {claude:'Claude Code', codex:'Codex'};
-const ROT = {verde:'VERDE · folga', amarelo:'AMARELO · atençêo', vermelho:'VERMELHO · vai estourar', cinza:'SEM LEITURA'};
+const ROT = {verde:'VERDE · folga', amarelo:'AMARELO · atenção', vermelho:'VERMELHO · vai estourar', cinza:'SEM LEITURA'};
 
 document.getElementById('cab').textContent =
-  `Últimos ${D.dias} dias · medido em ${D.medido_em} · ${D.arquivos} arquivos de sessêo (${String(D.gb_lidos).replace('.',',')} GB)` + (D.anonimo ? ' · nomes privados ocultos' : '');
+  `Últimos ${D.dias} dias · medido em ${D.medido_em} · ${D.arquivos} arquivos de sessão (${String(D.gb_lidos).replace('.',',')} GB)` + (D.anonimo ? ' · nomes privados ocultos' : '');
 
 function arco(a0, a1, r){ const p = a => [150 + r*Math.cos(Math.PI*(1-a)), 150 - r*Math.sin(Math.PI*(1-a))];
   const [x0,y0] = p(a0), [x1,y1] = p(a1); return `M${x0},${y0} A${r},${r} 0 0 1 ${x1},${y1}`; }
@@ -136,7 +46,7 @@ for (const [ferr, m] of Object.entries(D.medidores)) {
   const f = D.ferramentas[ferr];
   const pct = m.pct_semana ?? m.pct_projecao;
   const vis = (pct == null || m.aviso) ? 0 : Math.min(pct, 120) / 120;
-  const base = m.pct_semana != null ? `usado desde ${m.semana_desde}` : (m.teto ? 'projeçêo da semana' : 'sem teto: rode calibrar');
+  const base = m.pct_semana != null ? `usado desde ${m.semana_desde}` : (m.teto ? 'projeção da semana' : 'sem teto: rode calibrar');
   med.insertAdjacentHTML('beforeend', `<div class="card">
     <h3>${NOME[ferr]||ferr}</h3>
     <svg class="gauge" viewBox="0 -8 300 183" role="img" aria-label="${esc(NOME[ferr])}: ${pct ?? 'sem teto'}% do teto">
@@ -166,8 +76,8 @@ for (const [ferr, m] of Object.entries(D.medidores)) {
     </dl></div>`);
 }
 const av = [];
-for (const l of D.limites) av.push(`${NOME[l.ferramenta]||l.ferramenta} bateu o limite <b>${l.tipo === 'weekly' ? 'semanal' : l.tipo === 'session' ? 'de sessêo (5 h)' : ''}</b> em ${l.horas_distintas} horas diferentes (último: ${esc(l.ultimo)}).`);
-av.push('O plano nêo publica o limite em tokens. O teto é o que você gastou na semana em que o limite cortou (<code>medir.py calibrar</code>). Uso no site, no app ou em outra máquina nêo aparece aqui.');
+for (const l of D.limites) av.push(`${NOME[l.ferramenta]||l.ferramenta} bateu o limite <b>${l.tipo === 'weekly' ? 'semanal' : l.tipo === 'session' ? 'de sessão (5 h)' : ''}</b> em ${l.horas_distintas} horas diferentes (último: ${esc(l.ultimo)}).`);
+av.push('O plano não publica o limite em tokens. O teto é o que você gastou na semana em que o limite cortou (<code>medir.py calibrar</code>). Uso no site, no app ou em outra máquina não aparece aqui.');
 const avEl = document.getElementById('avisos'); avEl.innerHTML = av.join('<br>'); if (D.limites.length) avEl.classList.add('alerta');
 
 function barras(id, itens, cx){
@@ -187,7 +97,7 @@ dias.innerHTML = D.por_dia.map(d => `<div class="dia" title="${d.dia}: Claude ${
 
 const rt = D.repetidos_total;
 document.getElementById('reptot').innerHTML = `<b>${rt.grupos} grupos</b> com ${rt.execucoes} execuções de pedido parecido no mesmo dia, a menos de ${rt.janela_min} min uma da outra (${String(rt.pct_peso).replace('.',',')}% do peso).
-  Juntando cada grupo numa execuçêo só: economia de <b>pelo menos ${String(rt.pct).replace('.',',')}%</b> (${fmt(rt.economia_tokens)} tokens), até ${String(rt.pct_teto).replace('.',',')}% se eram o mesmo trabalho.
+  Juntando cada grupo numa execução só: economia de <b>pelo menos ${String(rt.pct).replace('.',',')}%</b> (${fmt(rt.economia_tokens)} tokens), até ${String(rt.pct_teto).replace('.',',')}% se eram o mesmo trabalho.
   O medidor só sugere: ache o timer (<code>systemctl --user list-timers</code>) e decida você.`;
 document.getElementById('repetidos').innerHTML = D.repetidos.slice(0, 15).map(r => `<tr>
   <td class="n">${r.n}×${r.identicos ? ' <span class="mut">igual</span>' : ''}</td><td>${r.dia.slice(8)}/${r.dia.slice(5,7)} ${r.de}–${r.ate}</td>
@@ -196,7 +106,45 @@ document.getElementById('repetidos').innerHTML = D.repetidos.slice(0, 15).map(r 
 requestAnimationFrame(() => setTimeout(() => {
   document.querySelectorAll('.needle').forEach(n => n.style.transform = `rotate(${n.dataset.a}deg)`);
   document.querySelectorAll('.tr i').forEach(i => i.style.width = i.dataset.w + '%');
-}, 80));
-</script>
-</body>
-</html>
+}, 80)); </script> <script> (function () {
+  try {
+    var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+    var p = {};
+    try { var raw = localStorage.getItem('arckhe.prefs');
+      if (raw) { var j = JSON.parse(raw); if (j && typeof j === 'object') p = j; } } catch (e) {}
+    var html = document.documentElement;
+    function set(k, v) { p[k] = v; try { localStorage.setItem('arckhe.prefs', JSON.stringify(p)); } catch (e) {} apply(); }
+    function apply() {
+      var t = p.theme || DEF.theme; if (t === 'dark') t = 'escuro';
+      var f = p.font || DEF.font; var s = p.fontScale || DEF.fontScale; var w = p.lineWidth || DEF.lineWidth;
+      html.setAttribute('data-theme', t);
+      try { html.style.colorScheme = (t === 'escuro') ? 'dark' : 'light'; } catch (e) {}
+      html.setAttribute('data-font', f);
+      html.setAttribute('data-fontscale', String(s));
+      html.setAttribute('data-line-width', String(w));
+      var sel = '[data-arckhe-set-theme],[data-arckhe-set-font],[data-arckhe-set-fontscale],[data-arckhe-set-linewidth]';
+      document.querySelectorAll(sel).forEach(function (b) {
+        var key, val;
+        if (b.hasAttribute('data-arckhe-set-theme')) { key = 'theme'; val = b.getAttribute('data-arckhe-set-theme'); }
+        else if (b.hasAttribute('data-arckhe-set-font')) { key = 'font'; val = b.getAttribute('data-arckhe-set-font'); }
+        else if (b.hasAttribute('data-arckhe-set-fontscale')) { key = 'fontScale'; val = b.getAttribute('data-arckhe-set-fontscale'); }
+        else { key = 'lineWidth'; val = b.getAttribute('data-arckhe-set-linewidth'); }
+        var cur = p[key] != null ? String(p[key]) : String(DEF[key]);
+        if (key === 'theme' && cur === 'dark') cur = 'escuro';
+        var on = cur === String(val);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        b.classList.toggle('is-active', on);
+      });
+    }
+    document.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-arckhe-set-theme],[data-arckhe-set-font],[data-arckhe-set-fontscale],[data-arckhe-set-linewidth]');
+      if (!b) return;
+      if (b.hasAttribute('data-arckhe-set-theme')) set('theme', b.getAttribute('data-arckhe-set-theme'));
+      else if (b.hasAttribute('data-arckhe-set-font')) set('font', b.getAttribute('data-arckhe-set-font'));
+      else if (b.hasAttribute('data-arckhe-set-fontscale')) set('fontScale', +b.getAttribute('data-arckhe-set-fontscale'));
+      else set('lineWidth', +b.getAttribute('data-arckhe-set-linewidth'));
+    });
+    apply();
+  } catch (err) {}
+})(); </script>
+</body> </html> 

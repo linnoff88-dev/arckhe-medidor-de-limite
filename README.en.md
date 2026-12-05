@@ -1,6 +1,6 @@
 # medidor-de-limite
 
-[![Who used up your limit?](guia/assets/capa/capa.png)](https://linnoff88-dev.github.io/arckhe-medidor-de-limite/guia/en/)
+[![Who used up your limit?](https://linnoff88-dev.github.io/arckhe-medidor-de-limite/guia/)](https://linnoff88-dev.github.io/arckhe-medidor-de-limite/guia/en/)
 
 **🇧🇷 [Português](README.md) · 🇺🇸 [English](README.en.md) · 🇪🇸 [Español](README.es.md)**
 
