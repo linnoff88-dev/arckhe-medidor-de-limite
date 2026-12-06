@@ -64,7 +64,7 @@ The meter only makes suggestions. You decide whether to combine runs or pause th
 
 ## Real-world example (ARCKHÉ machine, 08/11/2026)
 
-In `exemplos/`: `relatorio.txt`, `relatorio.json`, `medidor.html`, and screenshots at 1440 px and 390 px. Live: https://linnoff88-dev.github.io/arckhe-medidor-de-limite/arckhe-/exemplos/medidor.html. Generated with `--anonimo`: private project folders become `privado-N`, and their requests aren’t shown.
+In `exemplos/`: `relatorio.txt`, `relatorio.json`, `medidor.html`, and screenshots at 1440 px and 390 px. Live: https://linnoff88-dev.github.io/arckhe-medidor-de-limite/exemplos/medidor.html Generated with `--anonimo`: private project folders become `privado-N`, and their requests aren’t shown.
 
 - Claude Code: 4.3 billion processed tokens in 7 days (96% cache read), 1,059 sessions, 999 from bots and timers.
 - Codex: 189 million tokens, 1,039 sessions, all `codex exec`.

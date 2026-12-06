@@ -64,7 +64,7 @@ El medidor solo sugiere. Tú decides si agrupas las ejecuciones o pausas el temp
 
 ## Ejemplo real (computadora del ARCKHÉ, 08/11/2026)
 
-En `exemplos/`: `relatorio.txt`, `relatorio.json`, `medidor.html` e imágenes en 1440 px y 390 px. En vivo: https://linnoff88-dev.github.io/arckhe-medidor-de-limite/arckhe-/exemplos/medidor.html. Generado con `--anonimo`: las carpetas de proyectos privados se reemplazan por `privado-N` y sus solicitudes no se muestran.
+En `exemplos/`: `relatorio.txt`, `relatorio.json`, `medidor.html` e imágenes en 1440 px y 390 px. En vivo: https://linnoff88-dev.github.io/arckhe-medidor-de-limite/exemplos/medidor.html Generado con `--anonimo`: las carpetas de proyectos privados se reemplazan por `privado-N` y sus solicitudes no se muestran.
 
 - Claude Code: 4,3 mil millones de tokens procesados en 7 días (96% de caché leída), 1.059 sesiones, 999 de robots y temporizadores.
 - Codex: 189 millones de tokens, 1.039 sesiones, todas `codex exec`.

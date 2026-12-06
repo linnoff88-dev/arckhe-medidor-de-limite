@@ -64,7 +64,7 @@ O medidor só sugere. Quem decide juntar ou pausar o timer é você (`systemctl 
 
 ## Exemplo real (máquina do ARCKHÉ AI, 08/11/2026)
 
-Em `exemplos/`: `relatorio.txt`, `relatorio.json`, `medidor.html` e prints em 1440 px e 390 px. Ao vivo: https://linnoff88-dev.github.io/arckhe-medidor-de-limite/exemplos/medidor.html. Gerado com `--anonimo`: pastas de projetos privados viram `privado-N` e os pedidos delas não aparecem.
+Em `exemplos/`: `relatorio.txt`, `relatorio.json`, `medidor.html` e prints em 1440 px e 390 px. Ao vivo: https://linnoff88-dev.github.io/arckhe-medidor-de-limite/exemplos/medidor.html Gerado com `--anonimo`: pastas de projetos privados viram `privado-N` e os pedidos delas não aparecem.
 
 - Claude Code: 4,3 bilhões de tokens processados em 7 dias (96% cache lido), 1.059 sessões, 999 de robôs e timers.
 - Codex: 189 milhões de tokens, 1.039 sessões, todas `codex exec`.
